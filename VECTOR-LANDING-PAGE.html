@@ -800,6 +800,19 @@
         }
         .solution-step strong { color: var(--primary-brown); }
 
+        /* ===== REAL-WORLD STORIES ===== */
+        .story-heading {
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-brown);
+            margin: 10px 0 24px;
+        }
+        .story { margin-top: 0; }
+        .story + .story { margin-top: 24px; }
+        .story-slider { width: 100%; accent-color: var(--primary-brown); cursor: pointer; }
+
         /* ===== PRACTICE CONTROLS ===== */
         .difficulty-bar {
             display: flex;
@@ -1065,6 +1078,91 @@
                         <div class="card-meta">
                             <span>Grafik</span>
                             <span>Animasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="story-heading">Kisah Dunia Sebenar 🌍</h3>
+
+                <!-- Story 1: Airplane in wind -->
+                <div class="exercise-container lab story">
+                    <div class="exercise-header">
+                        <h3>✈️ Pesawat Terbang Melintasi Angin</h3>
+                        <p class="lab-hint">Pilot ingin terbang langsung ke <strong>Utara</strong> dengan kelajuan 300 km/j. Angin berhembus dari <strong>Barat</strong>. Ke mana sebenarnya pesawat akan terbang? Seret peluncur angin untuk lihat laluannya berubah.</p>
+                    </div>
+
+                    <div class="lab-grid">
+                        <div class="lab-controls">
+                            <div class="field-row">
+                                <label for="windSlider">Angin</label>
+                                <input type="range" id="windSlider" class="story-slider" min="0" max="100" step="5" value="50">
+                                <output id="windOut" for="windSlider">50 km/j</output>
+                            </div>
+
+                            <div class="readout">
+                                <div><span>Laju sebenar</span><strong id="planeMag">—</strong></div>
+                                <div><span>Arah dari Utara</span><strong id="planeAng">—</strong></div>
+                            </div>
+
+                            <div class="lab-note" id="planeWrong"></div>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="planeCanvas" class="plane" aria-label="Laluan pesawat dalam angin"></canvas>
+                            <div class="legend">
+                                <span style="--c: #e74c3c">Pesawat (Utara)</span>
+                                <span style="--c: #4a90e2">Angin (Timur)</span>
+                                <span style="--c: #27ae60">Laluan sebenar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2: Construction cables -->
+                <div class="exercise-container lab story">
+                    <div class="exercise-header">
+                        <h3>🏗️ Kabel Konstruksi</h3>
+                        <p class="lab-hint">Dua kabel menarik hook di lokasi pembinaan. <strong>Kabel 1:</strong> 800 N pada sudut 30° dari mendatar. <strong>Kabel 2:</strong> 600 N pada sudut 120° dari mendatar. Apakah daya paduan pada hook? Laraskan kabel untuk lihat daya paduan berubah.</p>
+                    </div>
+
+                    <div class="lab-grid">
+                        <div class="lab-controls">
+                            <div class="field-row">
+                                <label for="f1Slider">F₁ (N)</label>
+                                <input type="range" id="f1Slider" class="story-slider" min="0" max="1000" step="10" value="800">
+                                <output id="f1Out" for="f1Slider">800 N</output>
+                            </div>
+                            <div class="field-row">
+                                <label for="a1Slider">θ₁</label>
+                                <input type="range" id="a1Slider" class="story-slider" min="0" max="180" step="1" value="30">
+                                <output id="a1Out" for="a1Slider">30°</output>
+                            </div>
+                            <div class="field-row">
+                                <label for="f2Slider">F₂ (N)</label>
+                                <input type="range" id="f2Slider" class="story-slider" min="0" max="1000" step="10" value="600">
+                                <output id="f2Out" for="f2Slider">600 N</output>
+                            </div>
+                            <div class="field-row">
+                                <label for="a2Slider">θ₂</label>
+                                <input type="range" id="a2Slider" class="story-slider" min="0" max="180" step="1" value="120">
+                                <output id="a2Out" for="a2Slider">120°</output>
+                            </div>
+
+                            <div class="readout">
+                                <div><span>Daya paduan</span><strong id="cableMag">—</strong></div>
+                                <div><span>Sudut dari mendatar</span><strong id="cableAng">—</strong></div>
+                            </div>
+
+                            <div class="algebra" id="cableAlgebra"></div>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="cableCanvas" class="plane" aria-label="Daya kabel dan daya paduan pada hook"></canvas>
+                            <div class="legend">
+                                <span style="--c: #e74c3c">F₁ (Kabel 1)</span>
+                                <span style="--c: #4a90e2">F₂ (Kabel 2)</span>
+                                <span style="--c: #27ae60">Daya paduan</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1703,6 +1801,7 @@
         if (tabName === 'concept2') requestAnimationFrame(() => initLab());
         if (tabName === 'concept3') requestAnimationFrame(() => initAdd());
         if (tabName === 'practice') requestAnimationFrame(() => initPracticeCanvas());
+        if (tabName === 'intro') requestAnimationFrame(() => { storyInit('plane'); storyInit('cable'); });
 
         const top = $('tabContainer').offsetTop;
         if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
@@ -2440,6 +2539,156 @@
     }
 
     /* ==========================================================
+       REAL-WORLD STORIES: airplane in wind, construction cables
+       ========================================================== */
+    const PLANE_SPEED = 300;   // km/j, fixed by the story
+    const KMH_PER_UNIT = 50;   // 1 square = 50 km/j
+    const NEWTON_PER_UNIT = 100; // 1 square = 100 N
+
+    const stories = {
+        plane: { id: 'planeCanvas', vp: null, raf: 0 },
+        cable: { id: 'cableCanvas', vp: null, raf: 0 }
+    };
+
+    // --- Airplane ---
+    function drawPlaneStory(ctx, size, t) {
+        const w = parseFloat($('windSlider').value);
+        const range = 8;
+        const m = makeMap(size, range);
+        drawPlane(ctx, size, range, m);
+
+        const plane = [0, PLANE_SPEED / KMH_PER_UNIT];
+        const wind = [w / KMH_PER_UNIT, 0];
+        const result = [plane[0] + wind[0], plane[1] + wind[1]];
+
+        seg(ctx, m, [0, 0], plane, win(t, 0, 0.4), { color: RED, width: 3.5, head: 12 });
+        seg(ctx, m, plane, result, win(t, 0.4, 0.6), { color: BLUE, width: 3.5, head: 12 });
+        seg(ctx, m, [0, 0], result, win(t, 0.6, 1), { color: GREEN, width: 4.5, head: 15 });
+
+        if (t > 0.95) {
+            // Plane glyph points along the real path
+            const dx = result[0], dy = result[1];
+            const px = m.X(result[0]), py = m.Y(result[1]);
+            ctx.save();
+            ctx.translate(px, py);
+            ctx.rotate(Math.atan2(-dy, dx));
+            ctx.font = '22px Segoe UI Emoji, Segoe UI Symbol, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('✈️', 0, 0);
+            ctx.restore();
+            tag(ctx, m, [0, plane[1] / 2], 'Utara', RED, -62, 4);
+            tag(ctx, m, [plane[0] + wind[0] / 2, plane[1]], 'Angin', BLUE, -14, 20);
+        }
+    }
+
+    function updatePlaneReadout() {
+        const w = parseFloat($('windSlider').value);
+        const actual = Math.hypot(PLANE_SPEED, w);
+        const angle = Math.atan2(w, PLANE_SPEED) * 180 / Math.PI;
+        $('windOut').textContent = `${w} km/j`;
+        $('planeMag').textContent = `${actual.toFixed(1)} km/j`;
+        $('planeAng').textContent = `${angle.toFixed(1)}° ke Timur`;
+        $('planeWrong').innerHTML =
+            `❌ <strong>Salah:</strong> 300 + ${w} = ${PLANE_SPEED + w} km/j<br>` +
+            `✓ <strong>Betul:</strong> √(300² + ${w}²) = <strong>${actual.toFixed(1)} km/j</strong>. Arah juga berubah!`;
+    }
+
+    // --- Construction cables ---
+    function cableForces() {
+        const f1 = parseFloat($('f1Slider').value), a1 = parseFloat($('a1Slider').value) * Math.PI / 180;
+        const f2 = parseFloat($('f2Slider').value), a2 = parseFloat($('a2Slider').value) * Math.PI / 180;
+        const F1 = [f1 * Math.cos(a1), f1 * Math.sin(a1)];
+        const F2 = [f2 * Math.cos(a2), f2 * Math.sin(a2)];
+        const R = [F1[0] + F2[0], F1[1] + F2[1]];
+        return { f1, a1, f2, a2, F1, F2, R };
+    }
+
+    function drawCableStory(ctx, size, t) {
+        const { F1, F2, R } = cableForces();
+        const u = v => [v[0] / NEWTON_PER_UNIT, v[1] / NEWTON_PER_UNIT];
+        const a = u(F1), b = u(F2), r = u(R);
+        const range = rangeFor([a, b, r, [0, 0]]);
+        const m = makeMap(size, range);
+        drawPlane(ctx, size, range, m);
+
+        seg(ctx, m, [0, 0], a, win(t, 0, 0.35), { color: RED, width: 3.5, head: 12 });
+        seg(ctx, m, a, r, win(t, 0.35, 0.7), { color: BLUE, width: 3.5, head: 12 });
+        seg(ctx, m, [0, 0], r, win(t, 0.7, 1), { color: GREEN, width: 4.5, head: 15 });
+
+        if (t > 0.95) {
+            dotAt(ctx, m, [0, 0], BROWN);
+            tag(ctx, m, [a[0] / 2, a[1] / 2], 'F₁', RED, -22, -6);
+            tag(ctx, m, [a[0] + b[0] / 2, a[1] + b[1] / 2], 'F₂', BLUE, 8, -6);
+            tag(ctx, m, r, 'R', GREEN, 10, -10);
+        }
+    }
+
+    function updateCableReadout() {
+        const { f1, a1, f2, a2, F1, F2, R } = cableForces();
+        const mag = Math.hypot(R[0], R[1]);
+        let ang = Math.atan2(R[1], R[0]) * 180 / Math.PI;
+        if (ang < 0) ang += 360;
+        $('f1Out').textContent = `${f1} N`;
+        $('a1Out').textContent = `${a1}°`;
+        $('f2Out').textContent = `${f2} N`;
+        $('a2Out').textContent = `${a2}°`;
+        $('cableMag').textContent = `${mag.toFixed(1)} N`;
+        $('cableAng').textContent = `${ang.toFixed(1)}°`;
+        const f = v => v.toFixed(1);
+        $('cableAlgebra').innerHTML =
+            `F₁ = (${f1}·cos ${a1}°, ${f1}·sin ${a1}°) = (${f(F1[0])}, ${f(F1[1])}) N<br>` +
+            `F₂ = (${f2}·cos ${a2}°, ${f2}·sin ${a2}°) = (${f(F2[0])}, ${f(F2[1])}) N<br>` +
+            `<strong>R = F₁ + F₂ = (${f(R[0])}, ${f(R[1])}) N</strong><br>` +
+            `|R| = √(${f(R[0])}² + ${f(R[1])}²) = <strong>${f(mag)} N</strong>`;
+    }
+
+    // --- Shared story drawing ---
+    function storyRender(key, t) {
+        const s = stories[key];
+        if (!s.vp) return;
+        if (key === 'plane') drawPlaneStory(s.vp.ctx, s.vp.size, t);
+        else drawCableStory(s.vp.ctx, s.vp.size, t);
+    }
+
+    function storyPlay(key, dur = 1400) {
+        const s = stories[key];
+        cancelAnimationFrame(s.raf);
+        if (!s.vp) return;
+        if (reduce) { storyRender(key, 1); return; }
+        const t0 = performance.now();
+        const f = now => {
+            const p = clamp((now - t0) / dur, 0, 1);
+            storyRender(key, 1 - Math.pow(1 - p, 3));
+            if (p < 1) s.raf = requestAnimationFrame(f);
+        };
+        s.raf = requestAnimationFrame(f);
+    }
+
+    function storyInit(key) {
+        const s = stories[key];
+        s.vp = sizeCanvas($(s.id));
+        storyPlay(key);
+    }
+
+    function storyResize() {
+        for (const k of ['plane', 'cable']) {
+            stories[k].vp = sizeCanvas($(stories[k].id));
+            storyRender(k, 1);
+        }
+    }
+
+    function initStories() {
+        storyInit('plane');
+        storyInit('cable');
+        updatePlaneReadout();
+        updateCableReadout();
+        $('windSlider').addEventListener('input', () => { updatePlaneReadout(); storyRender('plane', 1); });
+        ['f1Slider', 'a1Slider', 'f2Slider', 'a2Slider'].forEach(id =>
+            $(id).addEventListener('input', () => { updateCableReadout(); storyRender('cable', 1); }));
+    }
+
+    /* ==========================================================
        BACKGROUND: drifting vector arrows
        ========================================================== */
     function initBackground() {
@@ -2520,6 +2769,7 @@
             if (document.getElementById('concept2').classList.contains('active')) initLab();
             if (document.getElementById('concept3').classList.contains('active')) initAdd();
             if (document.getElementById('practice').classList.contains('active')) initPracticeCanvas();
+            if (document.getElementById('intro').classList.contains('active')) storyResize();
         });
 
         // Staggered reveal: index each block among its siblings
@@ -2599,6 +2849,7 @@
         bindPractice();
 
         buildHeroGrid();
+        initStories();
         initBackground();
         moveIndicator();
         initLab();
