@@ -813,6 +813,21 @@
         .story + .story { margin-top: 24px; }
         .story-slider { width: 100%; accent-color: var(--primary-brown); cursor: pointer; }
 
+        /* ===== COLUMN VECTORS ===== */
+        .colvec {
+            display: inline-block;
+            vertical-align: middle;
+            padding: 2px 8px;
+            border-left: 2px solid var(--primary-brown);
+            border-right: 2px solid var(--primary-brown);
+            border-radius: 4px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .note-inline { font-size: 13px; color: var(--text-muted); }
+
         /* ===== PRACTICE CONTROLS ===== */
         .difficulty-bar {
             display: flex;
@@ -2103,9 +2118,9 @@
        Each maker returns { text, fields, answers, range, legend,
        draw(ctx, m, t), steps, hint, praise }. t runs 0 -> 1.
        ========================================================== */
-    const TYPE_LABEL = { express: 'Ungkapkan Vektor', add: 'Penambahan Vektor', equal: 'Kesamaan Vektor', scalar: 'Pendaraban Skalar' };
+    const TYPE_LABEL = { express: 'Ungkapkan Vektor', add: 'Penambahan Vektor', equal: 'Kesamaan Vektor', scalar: 'Pendaraban Skalar', combo: 'Gabungan Linear', magnitude: 'Magnitud & Vektor Unit', relative: 'Vektor dalam x dan y' };
     const LEVEL_LABEL = { easy: 'Mudah', medium: 'Sederhana', hard: 'Mencabar' };
-    const PRACTICE_TYPES = ['express', 'add', 'equal', 'scalar'];
+    const PRACTICE_TYPES = ['express', 'add', 'equal', 'scalar', 'combo', 'magnitude', 'relative'];
     let level = 'easy';
     let prob = null;
     let qNo = 0;
@@ -2399,7 +2414,228 @@
         };
     }
 
-    const MAKERS = { express: makeExpress, add: makeAdd, equal: makeEqual, scalar: makeScalar };
+    /* ----- Practice types from the exam papers ----- */
+
+    // Writes coefficients and names as an expression, e.g. [2, -1, 1] + [p, q, r] -> "2p − q + r"
+    function exprOf(cs, nms) {
+        return cs.map((c, k) => {
+            const a = Math.abs(c), body = (a === 1 ? '' : a) + nms[k];
+            if (k === 0) return (c < 0 ? '−' : '') + body;
+            return (c < 0 ? ' − ' : ' + ') + body;
+        }).join('');
+    }
+
+    // Column vector shown as a stacked pair of numbers
+    const colHTML = (x, y) => `<span class="colvec">${x}<br>${y}</span>`;
+
+    // Linear combination: e.g. 2p + r, or 4a − b in column form
+    function makeCombo() {
+        const n = level === 'easy' ? 2 : 3;
+        const names = ['p', 'q', 'r'].slice(0, n);
+        const column = level !== 'easy' && Math.random() < 0.5;
+        const lo = level === 'easy' ? 1 : -6;
+        const vecs = names.map(() => [randInt(lo, 6), randInt(lo, 6)]);
+        const coefs = names.map(() => (level === 'easy' ? randInt(1, 3) : nonZeroInt(-3, 3)));
+        const scaled = coefs.map((c, k) => [c * vecs[k][0], c * vecs[k][1]]);
+        const sumX = scaled.reduce((s, v) => s + v[0], 0);
+        const sumY = scaled.reduce((s, v) => s + v[1], 0);
+
+        const pos = [[0, 0]];
+        scaled.forEach(v => { const c = pos[pos.length - 1]; pos.push([c[0] + v[0], c[1] + v[1]]); });
+
+        const cols = [BROWN, GOLD, BLUE];
+        const defs = names.map((nm, k) => {
+            const body = column ? colHTML(vecs[k][0], vecs[k][1]) : fmtVec(vecs[k][0], vecs[k][1]);
+            return `${nm} = ${body}`;
+        }).join(column ? '&nbsp;&nbsp;&nbsp;' : '; ');
+        const expr = exprOf(coefs, names);
+
+        return {
+            text: `${defs}. Cari ${expr} dalam bentuk xi + yj.` +
+                (column ? ' <span class="note-inline">(Bentuk lajur: baris atas ialah komponen i, baris bawah ialah komponen j.)</span>' : ''),
+            fields: [
+                { key: 'sx', label: 'Komponen i', kind: 'num' },
+                { key: 'sy', label: 'Komponen j', kind: 'num' },
+                { key: 'vec', label: 'Hasil (xi+yj)', kind: 'text' }
+            ],
+            answers: { sx: sumX, sy: sumY, vec: canonVec(sumX, sumY) },
+            range: rangeFor(pos),
+            legend: names.map((nm, k) => [coefs[k] < 0 ? RED : cols[k], `${coefs[k]}${nm}`]).concat([[GREEN, 'Hasil']]),
+            draw(ctx, m, t) {
+                let start = [0, 0];
+                scaled.forEach((v, k) => {
+                    const end = pos[k + 1];
+                    const neg = coefs[k] < 0;
+                    const col = neg ? RED : cols[k];
+                    seg(ctx, m, start, end, win(t, k / (n + 1), (k + 1) / (n + 1)),
+                        { color: col, width: 3.5, head: 12, dash: neg ? [6, 4] : [] });
+                    if (t > (k + 1) / (n + 1)) {
+                        tag(ctx, m, [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2], `${coefs[k]}${names[k]}`, col, 8, -8);
+                    }
+                    start = end;
+                });
+                seg(ctx, m, [0, 0], pos[n], win(t, n / (n + 1), 1), { color: GREEN, width: 4, head: 15 });
+                if (t > 0.97) tag(ctx, m, pos[n], 'Hasil', GREEN, 10, -10);
+            },
+            steps: [
+                `<strong>Langkah 1:</strong> Komponen i: ${sumStr(scaled.map(v => v[0]))} = <strong>${sumX}</strong>`,
+                `<strong>Langkah 2:</strong> Komponen j: ${sumStr(scaled.map(v => v[1]))} = <strong>${sumY}</strong>`,
+                `<strong>Jawapan:</strong> <strong>${fmtVec(sumX, sumY)}</strong>`
+            ],
+            hint: 'Darab setiap vektor dengan pekalinya dahulu. Kemudian tambah komponen i dengan i, dan j dengan j. Tanda negatif pada pekali menukar arah vektor.',
+            praise: 'Tepat! Anda dapat menggabungkan vektor dengan pekali.'
+        };
+    }
+
+    // Sum of two vectors, then its magnitude or unit vector (exam 3b style)
+    function makeMagnitude() {
+        const lo = level === 'easy' ? 1 : -9;
+        const u = [randInt(lo, 9), randInt(lo, 9)];
+        const v = [randInt(lo, 9), randInt(lo, 9)];
+        let s = [u[0] + v[0], u[1] + v[1]];
+        if (s[0] === 0 && s[1] === 0) { v[0] += 1; s = [u[0] + v[0], u[1] + v[1]]; }
+
+        const sub = pick(['sum', 'mag', 'unit']);
+        const mg = magOf(s[0], s[1]);
+        const len = Math.hypot(s[0], s[1]);
+        const unit = [s[0] / len, s[1] / len];
+        const u2 = [round(unit[0], 3), round(unit[1], 3)];
+
+        const subText = {
+            sum: 'Cari u + v dalam bentuk xi + yj.',
+            mag: 'Cari magnitud bagi u + v.',
+            unit: 'Cari vektor unit bagi u + v dalam bentuk xi + yj (berikan 3 titik perpuluhan).'
+        }[sub];
+        const fields = {
+            sum: [{ key: 'sx', label: 'Komponen i', kind: 'num' }, { key: 'sy', label: 'Komponen j', kind: 'num' }],
+            mag: [{ key: 'mag', label: 'Magnitud', kind: 'num', tol: 0.011 }],
+            unit: [
+                { key: 'ux', label: 'Komponen i (unit)', kind: 'num', tol: 0.0015 },
+                { key: 'uy', label: 'Komponen j (unit)', kind: 'num', tol: 0.0015 }
+            ]
+        }[sub];
+        const answers = {
+            sum: { sx: s[0], sy: s[1] },
+            mag: { mag: mg },
+            unit: { ux: u2[0], uy: u2[1] }
+        }[sub];
+        const steps = {
+            sum: [
+                `<strong>Langkah 1:</strong> Komponen i: ${sumStr([u[0], v[0]])} = <strong>${s[0]}</strong>`,
+                `<strong>Langkah 2:</strong> Komponen j: ${sumStr([u[1], v[1]])} = <strong>${s[1]}</strong>`,
+                `<strong>Jawapan:</strong> u + v = <strong>${fmtVec(s[0], s[1])}</strong>`
+            ],
+            mag: [
+                `<strong>Langkah 1:</strong> u + v = ${fmtVec(s[0], s[1])}`,
+                `<strong>Langkah 2:</strong> |u+v| = √(${s[0]}² + ${s[1]}²) = √${s[0] * s[0] + s[1] * s[1]} = <strong>${mg} unit</strong>`
+            ],
+            unit: [
+                `<strong>Langkah 1:</strong> u + v = ${fmtVec(s[0], s[1])}`,
+                `<strong>Langkah 2:</strong> |u+v| = <strong>${mg}</strong>`,
+                `<strong>Langkah 3:</strong> Vektor unit = (u+v) ÷ |u+v| = (${s[0]} ÷ ${mg}) i + (${s[1]} ÷ ${mg}) j`,
+                `<strong>Jawapan:</strong> <strong>${fmtVec(u2[0], u2[1])}</strong>`
+            ]
+        }[sub];
+
+        return {
+            text: `Diberi u = ${fmtVec(u[0], u[1])} dan v = ${fmtVec(v[0], v[1])}. ${subText}`,
+            fields,
+            answers,
+            range: rangeFor([u, v, s, [0, 0]]),
+            legend: [[BROWN, 'u'], [GOLD, 'v'], [GREEN, 'u + v']].concat(sub === 'unit' ? [[BLUE, 'unit']] : []),
+            draw(ctx, m, t) {
+                seg(ctx, m, [0, 0], u, win(t, 0, 0.3), { color: BROWN, width: 3.5, head: 12 });
+                seg(ctx, m, u, s, win(t, 0.3, 0.6), { color: GOLD, width: 3.5, head: 12 });
+                seg(ctx, m, [0, 0], s, win(t, 0.6, 1), { color: GREEN, width: 4.5, head: 15 });
+                if (sub === 'unit' && t > 0.6) {
+                    // Unit circle (radius 1 unit) and the unit vector along u + v
+                    ctx.save();
+                    ctx.setLineDash([5, 5]);
+                    ctx.strokeStyle = 'rgba(196, 165, 116, .9)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(m.X(0), m.Y(0), m.s, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                    seg(ctx, m, [0, 0], unit, win(t, 0.8, 1), { color: BLUE, width: 4, head: 14 });
+                }
+                if (t > 0.97) tag(ctx, m, s, 'u + v', GREEN, 10, -10);
+            },
+            steps,
+            hint: 'Tambah komponen i dengan i dan j dengan j. Magnitud = √(x² + y²). Vektor unit = vektor ÷ magnitudnya.',
+            praise: 'Betul! Anda dapat mengira hasil tambah, magnitud, dan vektor unit.'
+        };
+    }
+
+    // Figure ABCD (trapezium): express DB, AC or CD in terms of x and y (exam NUM10192 Q3 style)
+    function makeRelative() {
+        const easy = level === 'easy';
+        const a = easy ? 4 : randInt(2, 5);        // AB = a·y
+        const b = easy ? 5 : randInt(3, 6);        // AD = b·x
+        const c = easy ? 2 : randInt(1, b - 1);    // BC = c·x (parallel to AD)
+        const q = pick(['DB', 'AC', 'CD']);
+        const ans = { DB: [-b, a], AC: [c, a], CD: [b - c, -a] }[q];
+        const path = { DB: ['D', 'B'], AC: ['A', 'C'], CD: ['C', 'D'] }[q];
+        const fin = `${ans[0]}x ${ans[1] < 0 ? '−' : '+'} ${Math.abs(ans[1])}y`;
+
+        const steps = {
+            DB: [
+                `<strong>Langkah 1:</strong> DB = DA + AB = −AD + AB`,
+                `<strong>Langkah 2:</strong> = −${b}x + ${a}y = <strong>${fin}</strong>`
+            ],
+            AC: [
+                `<strong>Langkah 1:</strong> AC = AB + BC`,
+                `<strong>Langkah 2:</strong> = ${a}y + ${c}x = <strong>${fin}</strong>`
+            ],
+            CD: [
+                `<strong>Langkah 1:</strong> CD = AD − AC`,
+                `<strong>Langkah 2:</strong> = ${b}x − (${c}x + ${a}y)`,
+                `<strong>Langkah 3:</strong> = <strong>${fin}</strong>`
+            ]
+        }[q];
+
+        // Schematic figure: AD is the base, BC is parallel and c/b times as long
+        const P = {
+            A: [0, 0],
+            D: [b, 0],
+            B: [(b - c) / 2, 3],
+            C: [(b + c) / 2, 3]
+        };
+        const sides = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'A']];
+        const diagonals = [['A', 'C'], ['B', 'D']];
+
+        return {
+            text: `Dalam rajah, AB = ${a}y, AD = ${b}x dan BC = ${c}x. Nyatakan ${q} dalam sebutan x dan y (bentuk px + qy).`,
+            fields: [
+                { key: 'cx', label: 'Pekali x', kind: 'num' },
+                { key: 'cy', label: 'Pekali y', kind: 'num' }
+            ],
+            answers: { cx: ans[0], cy: ans[1] },
+            range: rangeFor([P.A, P.B, P.C, P.D]),
+            legend: [[GREEN, q], [BROWN, 'Rajah']],
+            draw(ctx, m, t) {
+                sides.forEach(([p, r], k) => seg(ctx, m, P[p], P[r], win(t, k * 0.1, 0.5 + k * 0.1), { color: '#8a7d72', width: 2, head: 0 }));
+                diagonals.forEach(([p, r], k) => {
+                    ctx.save();
+                    ctx.setLineDash([4, 4]);
+                    seg(ctx, m, P[p], P[r], win(t, 0.5 + k * 0.15, 0.85 + k * 0.1), { color: 'rgba(138, 125, 114, .6)', width: 1.5, head: 0 });
+                    ctx.restore();
+                });
+                seg(ctx, m, P[path[0]], P[path[1]], win(t, 0.8, 1), { color: GREEN, width: 4.5, head: 15 });
+                if (t > 0.95) {
+                    Object.entries(P).forEach(([name, p]) => {
+                        dotAt(ctx, m, p, BROWN);
+                        tag(ctx, m, p, name, BROWN, name === 'B' || name === 'C' ? 8 : -16, name === 'A' || name === 'D' ? 18 : -10);
+                    });
+                }
+            },
+            steps,
+            hint: `Gunakan hukum segi tiga. DB = DA + AB; AC = AB + BC; CD = AD − AC. Ingat AD = −DA.`,
+            praise: `Tepat! ${q} = ${fin}.`
+        };
+    }
+
+    const MAKERS = { express: makeExpress, add: makeAdd, equal: makeEqual, scalar: makeScalar, combo: makeCombo, magnitude: makeMagnitude, relative: makeRelative };
 
     /* ==========================================================
        PRACTICE: DRAWING AND ANIMATION
