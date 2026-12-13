@@ -800,6 +800,73 @@
         }
         .solution-step strong { color: var(--primary-brown); }
 
+        /* ===== PRACTICE CONTROLS ===== */
+        .difficulty-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .difficulty-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary-brown);
+            margin-right: 6px;
+        }
+        .diff-btn {
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 18px;
+            background: var(--white);
+            color: var(--primary-brown);
+            border: 2px solid var(--accent-light-tan);
+            cursor: pointer;
+            transition: transform .3s var(--ease-out), background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+        .diff-btn:hover { border-color: var(--primary-gold); transform: translateY(-2px); }
+        .diff-btn.active {
+            background: var(--primary-brown);
+            color: var(--primary-gold);
+            border-color: var(--primary-brown);
+            box-shadow: var(--shadow-lg);
+        }
+        .diff-btn:focus-visible { outline: 2px solid var(--primary-gold); outline-offset: 2px; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: transparent;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .btn-ghost:hover { color: var(--primary-brown); }
+
+        .hint-box {
+            display: none;
+            margin-top: 15px;
+            padding: 14px 16px;
+            background: rgba(196, 165, 116, .12);
+            border-left: 3px solid var(--primary-gold);
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--primary-brown);
+        }
+        .hint-box.show { display: block; animation: pop .45s var(--ease-out); }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .fields .input-group { margin: 0; }
+        select.input-field { cursor: pointer; font-family: inherit; }
+
         /* ===== SCORE BOARD ===== */
         .score-board {
             background: linear-gradient(120deg, var(--primary-brown), var(--accent-dark-brown));
@@ -1330,7 +1397,7 @@
             <section class="tab-content" id="practice" role="tabpanel">
                 <div class="content-header">
                     <h2>Latihan Interaktif 🎮</h2>
-                    <p>Selesaikan soalan dengan langkah demi langkah, dapatkan maklum balas serta-merta dan lihat penyelesaian lengkap</p>
+                    <p>Soalan dipilih secara rawak daripada empat jenis. Tonton gambar rajah beranimasi, dapatkan petua, dan lihat penyelesaian lengkap.</p>
                 </div>
 
                 <div class="score-board">
@@ -1352,115 +1419,41 @@
                     </div>
                 </div>
 
-                <!-- Exercise 1: Component Form -->
-                <div class="exercise-container">
-                    <div class="exercise-header">
-                        <h3>📝 Soalan 1: Bentuk Komponen Vektor</h3>
-                        <span class="difficulty-badge difficulty-easy">Mudah - Asas</span>
-                    </div>
-
-                    <div class="exercise-question" id="q1Problem">Memuatkan soalan...</div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q1VectorInput">Jawapan Vektor (cth: 3i+4j atau 3i - 4j)</label>
-                        <input type="text" id="q1VectorInput" class="input-field" placeholder="Masukkan bentuk vektor..." autocomplete="off">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q1MagnitudeInput">Magnitud (jawapan berangka)</label>
-                        <input type="number" step="0.01" id="q1MagnitudeInput" class="input-field" placeholder="Masukkan magnitud...">
-                    </div>
-
-                    <div class="button-group">
-                        <button class="btn btn-primary" onclick="checkQuestion1()">Semak Jawapan</button>
-                        <button class="btn btn-secondary" onclick="showSolution1()">Tunjuk Penyelesaian</button>
-                        <button class="btn btn-secondary" onclick="generateNewQ1()">Soalan Baharu</button>
-                    </div>
-
-                    <div class="feedback-message" id="q1Feedback" role="status"></div>
-                    <div class="solution-block" id="q1Solution"></div>
+                <div class="difficulty-bar" role="group" aria-label="Tahap kesukaran">
+                    <span class="difficulty-label">Tahap</span>
+                    <button class="diff-btn active" data-level="easy" aria-pressed="true">Mudah</button>
+                    <button class="diff-btn" data-level="medium" aria-pressed="false">Sederhana</button>
+                    <button class="diff-btn" data-level="hard" aria-pressed="false">Mencabar</button>
                 </div>
 
-                <!-- Exercise 2: Vector Addition -->
                 <div class="exercise-container">
                     <div class="exercise-header">
-                        <h3>➕ Soalan 2: Penambahan Vektor</h3>
-                        <span class="difficulty-badge difficulty-medium">Sederhana - Pertengahan</span>
+                        <h3 id="pTitle">Soalan 1</h3>
+                        <span class="difficulty-badge difficulty-medium" id="pType">Memuatkan...</span>
                     </div>
 
-                    <div class="exercise-question" id="q2Problem">Memuatkan soalan...</div>
+                    <div class="lab-grid">
+                        <div>
+                            <div class="exercise-question" id="pProblem"></div>
+                            <div class="fields" id="pInputs"></div>
 
-                    <div class="work-note">
-                        <strong>Tunjuk Kerja:</strong> Sila lengkapkan setiap langkah di bawah sebelum menjawab soalan akhir.
+                            <div class="button-group">
+                                <button class="btn btn-primary" id="btnCheck">Semak Jawapan</button>
+                                <button class="btn btn-ghost" id="btnHintP">Petua</button>
+                                <button class="btn btn-secondary" id="btnSolution">Tunjukkan Penyelesaian</button>
+                                <button class="btn btn-secondary" id="btnNext">Soalan Seterusnya</button>
+                            </div>
+
+                            <div class="feedback-message" id="pFeedback" role="status"></div>
+                            <div class="hint-box" id="pHint" role="note"></div>
+                            <div class="solution-block" id="pSolution"></div>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="pCanvas" class="plane" aria-label="Gambar rajah vektor beranimasi"></canvas>
+                            <div class="legend" id="pLegend"></div>
+                        </div>
                     </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q2Step1">Langkah 1: Tambah komponen i</label>
-                        <input type="number" id="q2Step1" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q2Step2">Langkah 2: Tambah komponen j</label>
-                        <input type="number" id="q2Step2" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q2Answer">Langkah 3: Hasil (dalam bentuk xi+yj)</label>
-                        <input type="text" id="q2Answer" class="input-field" placeholder="Cth: 6i+2j" autocomplete="off">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q2Magnitude">Langkah 4: Magnitud Hasil</label>
-                        <input type="number" step="0.01" id="q2Magnitude" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="button-group">
-                        <button class="btn btn-primary" onclick="checkQuestion2()">Semak Jawapan</button>
-                        <button class="btn btn-secondary" onclick="showSolution2()">Tunjuk Penyelesaian</button>
-                        <button class="btn btn-secondary" onclick="generateNewQ2()">Soalan Baharu</button>
-                    </div>
-
-                    <div class="feedback-message" id="q2Feedback" role="status"></div>
-                    <div class="solution-block" id="q2Solution"></div>
-                </div>
-
-                <!-- Exercise 3: Scalar Multiplication -->
-                <div class="exercise-container">
-                    <div class="exercise-header">
-                        <h3>🔢 Soalan 3: Pendaraban Skalar</h3>
-                        <span class="difficulty-badge difficulty-medium">Sederhana - Pertengahan</span>
-                    </div>
-
-                    <div class="exercise-question" id="q3Problem">Memuatkan soalan...</div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q3Step1">Langkah 1: Darabkan komponen i</label>
-                        <input type="number" id="q3Step1" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q3Step2">Langkah 2: Darabkan komponen j</label>
-                        <input type="number" id="q3Step2" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q3Answer">Langkah 3: Hasil Pendaraban</label>
-                        <input type="text" id="q3Answer" class="input-field" placeholder="Cth: 6i-9j" autocomplete="off">
-                    </div>
-
-                    <div class="input-group">
-                        <label class="input-label" for="q3Magnitude">Langkah 4: Magnitud</label>
-                        <input type="number" step="0.01" id="q3Magnitude" class="input-field" placeholder="Jawapan:">
-                    </div>
-
-                    <div class="button-group">
-                        <button class="btn btn-primary" onclick="checkQuestion3()">Semak Jawapan</button>
-                        <button class="btn btn-secondary" onclick="showSolution3()">Tunjuk Penyelesaian</button>
-                        <button class="btn btn-secondary" onclick="generateNewQ3()">Soalan Baharu</button>
-                    </div>
-
-                    <div class="feedback-message" id="q3Feedback" role="status"></div>
-                    <div class="solution-block" id="q3Solution"></div>
                 </div>
 
                 <div class="features-grid" style="margin-top: 40px;">
@@ -1471,8 +1464,8 @@
                     </div>
                     <div class="feature-box">
                         <div class="feature-box-icon">💡</div>
-                        <div class="feature-box-title">Langkah Demi Langkah</div>
-                        <div class="feature-box-text">Selesaikan satu langkah pada satu masa</div>
+                        <div class="feature-box-title">Petua Bertahap</div>
+                        <div class="feature-box-text">Minta petua tanpa menjawab terus</div>
                     </div>
                     <div class="feature-box">
                         <div class="feature-box-icon">📊</div>
@@ -1709,6 +1702,7 @@
         // Canvases were hidden (size 0) until now, so size and draw them here.
         if (tabName === 'concept2') requestAnimationFrame(() => initLab());
         if (tabName === 'concept3') requestAnimationFrame(() => initAdd());
+        if (tabName === 'practice') requestAnimationFrame(() => initPracticeCanvas());
 
         const top = $('tabContainer').offsetTop;
         if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
@@ -1902,29 +1896,25 @@
        SCORE TRACKING
        ========================================================== */
     const scoreData = { total: 0, correct: 0, xp: 0 };
-    const BASE_XP = { q1: 15, q2: 20, q3: 20 };
+    const BASE_XP = { easy: 10, medium: 15, hard: 20 };
 
     // TODO(pelajar): Tentukan peraturan XP anda di sini.
     // Lalai: markah penuh untuk percubaan pertama, berkurang 50% untuk setiap percubaan tambahan.
-    // Contoh alternatif: tiada XP selepas 3 percubaan, atau bonus untuk jawapan tanpa "Tunjuk Penyelesaian".
     function calculateXP(basePoints, attempts) {
         const factor = Math.max(0, 1 - 0.5 * (attempts - 1));
         return Math.round(basePoints * factor);
     }
 
-    // Each question is scored once: when it is solved, or when its solution is revealed.
-    const qState = { q1: null, q2: null, q3: null };
-    const newState = () => ({ attempts: 0, closed: false });
+    let pState = { attempts: 0, closed: false };
 
-    function closeQuestion(key, correct) {
-        const st = qState[key];
-        if (st.closed) return false;
-        st.closed = true;
+    // Each problem is scored once: when it is solved, or when its solution is revealed.
+    function closeProblem(correct) {
+        if (pState.closed) return false;
+        pState.closed = true;
         scoreData.total++;
         if (correct) {
             scoreData.correct++;
-            // +1 because the winning check is itself an attempt
-            scoreData.xp += calculateXP(BASE_XP[key], st.attempts + 1);
+            scoreData.xp += calculateXP(BASE_XP[level], pState.attempts + 1); // +1: the winning check is an attempt
         }
         updateScore();
         return true;
@@ -1999,14 +1989,6 @@
         }
     }
 
-    function resetFields(ids) {
-        ids.forEach(id => {
-            const el = $(id);
-            el.value = '';
-            el.classList.remove('correct', 'incorrect', 'shake');
-        });
-    }
-
     function renderSolution(key, steps) {
         const box = $(key + 'Solution');
         box.classList.remove('show');
@@ -2018,158 +2000,443 @@
     }
 
     /* ==========================================================
-       QUESTION 1: COMPONENT FORM
+       PRACTICE: PROBLEM GENERATOR
+       Each maker returns { text, fields, answers, range, legend,
+       draw(ctx, m, t), steps, hint, praise }. t runs 0 -> 1.
        ========================================================== */
-    const currentProblems = {
-        q1: { x: 3, y: 4 },
-        q2: { a1: 2, a2: 3, b1: 4, b2: -1 },
-        q3: { k: 3, x: 2, y: -3 }
-    };
+    const TYPE_LABEL = { express: 'Ungkapkan Vektor', add: 'Penambahan Vektor', equal: 'Kesamaan Vektor', scalar: 'Pendaraban Skalar' };
+    const LEVEL_LABEL = { easy: 'Mudah', medium: 'Sederhana', hard: 'Mencabar' };
+    const PRACTICE_TYPES = ['express', 'add', 'equal', 'scalar'];
+    let level = 'easy';
+    let prob = null;
+    let qNo = 0;
+    const pc = { canvas: null, vp: null, raf: 0 };
 
-    function generateNewQ1() {
-        let x = randInt(-7, 7), y = randInt(-7, 7);
-        if (x === 0 && y === 0) x = 3;
-        currentProblems.q1 = { x, y };
-        qState.q1 = newState();
-        $('q1Problem').innerHTML = `Diberi titik P(${x}, ${y}). Ungkapkan vektor OP dalam bentuk xi + yj, kemudian kira magnitudnya.`;
-        resetFields(['q1VectorInput', 'q1MagnitudeInput']);
-        $('q1Feedback').classList.remove('show');
-        $('q1Solution').classList.remove('show');
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
+    const nonZeroInt = (a, b) => { let v; do { v = randInt(a, b); } while (v === 0); return v; };
+    const magOf = (x, y) => round(Math.hypot(x, y));
+    const pv = n => (n < 0 ? `(${n})` : `${n}`);                 // parenthesise negatives
+    const sumStr = vs => vs.map((v, k) => (k === 0 ? `${v}` : (v < 0 ? ` + (${v})` : ` + ${v}`))).join('');
+    const rangeFor = pts => clamp(Math.ceil(Math.max(...pts.flat().map(Math.abs), 1)) + 2, 5, 20);
+
+    // Progress helpers for animation windows: win(t, a, b) is 0..1 inside [a, b]
+    const win = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+    // Draw an arrow from a to b in maths coordinates, partially (fraction t)
+    function seg(ctx, m, a, b, t, o) {
+        if (t <= 0) return;
+        const ex = a[0] + (b[0] - a[0]) * t, ey = a[1] + (b[1] - a[1]) * t;
+        drawArrow(ctx, m.X(a[0]), m.Y(a[1]), m.X(ex), m.Y(ey), o);
+    }
+    function dotAt(ctx, m, p, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(m.X(p[0]), m.Y(p[1]), 5, 0, Math.PI * 2); ctx.fill();
+    }
+    function tag(ctx, m, p, text, color, dx = 10, dy = -10) {
+        ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
+        ctx.fillStyle = color;
+        ctx.textAlign = 'left';
+        ctx.fillText(text, m.X(p[0]) + dx, m.Y(p[1]) + dy);
     }
 
-    function checkQuestion1() {
-        const st = qState.q1;
-        if (st.closed) { feedback('q1Feedback', 'info', 'Soalan ini sudah selesai. Tekan "Soalan Baharu" untuk teruskan.'); return; }
-
-        const { x, y } = currentProblems.q1;
-        const mag = parseFloat(Math.sqrt(x * x + y * y).toFixed(2));
-        const vIn = $('q1VectorInput'), mIn = $('q1MagnitudeInput');
-        const vOK = normInput(vIn.value) === canonVec(x, y);
-        const mOK = Math.abs(parseFloat(mIn.value) - mag) < 0.1;
-        flag(vIn, vOK);
-        flag(mIn, mOK);
-
-        if (vOK && mOK) {
-            closeQuestion('q1', true);
-            feedback('q1Feedback', 'ok', '✓ Betul! Kedua-dua jawapan tepat. Cemerlang!');
-            burst($('q1Feedback'));
-        } else {
-            st.attempts++;
-            feedback('q1Feedback', 'bad', '✗ Belum tepat. Sila periksa kerja anda. Tekan "Tunjuk Penyelesaian" untuk bantuan.');
+    function makeExpress() {
+        if (level === 'medium') {
+            const A = [randInt(-4, 6), randInt(-4, 6)];
+            let B = [randInt(-4, 8), randInt(-4, 8)];
+            if (B[0] === A[0] && B[1] === A[1]) B = [A[0] + 3, A[1] + 2];
+            const d = [B[0] - A[0], B[1] - A[1]];
+            return {
+                text: `Diberi A(${A[0]}, ${A[1]}) dan B(${B[0]}, ${B[1]}). Ungkapkan vektor AB dalam bentuk xi + yj.`,
+                fields: [
+                    { key: 'vx', label: 'Komponen i (AB)', kind: 'num' },
+                    { key: 'vy', label: 'Komponen j (AB)', kind: 'num' }
+                ],
+                answers: { vx: d[0], vy: d[1] },
+                range: rangeFor([A, B, [0, 0]]),
+                legend: [[GREEN, 'AB'], [BROWN, 'A'], [GOLD, 'B']],
+                draw(ctx, m, t) {
+                    dotAt(ctx, m, A, BROWN);
+                    seg(ctx, m, A, B, win(t, 0, 0.5), { color: GREEN, width: 4, head: 14 });
+                    seg(ctx, m, A, [B[0], A[1]], win(t, 0.5, 0.75), { color: BLUE, width: 3, head: 0 });
+                    seg(ctx, m, [B[0], A[1]], B, win(t, 0.75, 1), { color: RED, width: 3, head: 0 });
+                    if (t > 0.95) { tag(ctx, m, A, 'A', BROWN, -18, 18); tag(ctx, m, B, 'B', GOLD); }
+                },
+                steps: [
+                    `<strong>Langkah 1:</strong> AB = OB − OA, iaitu tolak koordinat A daripada B`,
+                    `<strong>Langkah 2:</strong> i: ${B[0]} − (${A[0]}) = <strong>${d[0]}</strong>`,
+                    `<strong>Langkah 3:</strong> j: ${B[1]} − (${A[1]}) = <strong>${d[1]}</strong>`,
+                    `<strong>Jawapan:</strong> AB = <strong>${fmtVec(d[0], d[1])}</strong>`
+                ],
+                hint: 'Tolak koordinat titik permulaan daripada titik penamat: (x<sub>B</sub> − x<sub>A</sub>) i + (y<sub>B</sub> − y<sub>A</sub>) j.',
+                praise: 'Tepat! Anda tahu cara menyatakan vektor antara dua titik.'
+            };
         }
+
+        // Easy and hard: vector from origin to point P
+        const hard = level === 'hard';
+        const P = hard ? [round(Math.random() * 10 - 5, 1), round(Math.random() * 10 - 5, 1)] : [randInt(1, 6), randInt(1, 6)];
+        const [x, y] = P;
+        const fields = [
+            { key: 'vx', label: 'Komponen i', kind: 'num' },
+            { key: 'vy', label: 'Komponen j', kind: 'num' }
+        ];
+        const answers = { vx: x, vy: y };
+        if (hard) {
+            fields.push({ key: 'mag', label: 'Magnitud', kind: 'num', tol: 0.02 });
+            answers.mag = magOf(x, y);
+        }
+        return {
+            text: hard
+                ? `Titik P berada pada (${x}, ${y}). Ungkapkan OP dalam bentuk xi + yj dan cari magnitudnya.`
+                : `Titik P berada pada koordinat (${x}, ${y}). Ungkapkan vektor OP dalam bentuk xi + yj.`,
+            fields,
+            answers,
+            range: rangeFor([P, [0, 0]]),
+            legend: [[GREEN, 'OP'], [BLUE, 'i'], [RED, 'j']],
+            draw(ctx, m, t) {
+                seg(ctx, m, [0, 0], P, win(t, 0, 0.5), { color: GREEN, width: 4, head: 14 });
+                seg(ctx, m, [0, 0], [x, 0], win(t, 0.5, 0.75), { color: BLUE, width: 3, head: 0 });
+                seg(ctx, m, [x, 0], P, win(t, 0.75, 1), { color: RED, width: 3, head: 0 });
+                if (t > 0.95) tag(ctx, m, P, `P(${x}, ${y})`, BROWN, 12, -12);
+            },
+            steps: hard
+                ? [
+                    `<strong>Langkah 1:</strong> Titik P ialah (${x}, ${y}), jadi OP = ${x}i + ${y}j`,
+                    `<strong>Langkah 2:</strong> OP = <strong>${fmtVec(x, y)}</strong>`,
+                    `<strong>Langkah 3:</strong> Magnitud = √(${x}² + ${y}²) = √${round(x * x + y * y)} ≈ <strong>${magOf(x, y)} unit</strong>`
+                ]
+                : [
+                    `<strong>Langkah 1:</strong> Titik P ialah (${x}, ${y})`,
+                    `<strong>Langkah 2:</strong> OP = xi + yj dengan x = ${x} dan y = ${y}`,
+                    `<strong>Jawapan:</strong> OP = <strong>${fmtVec(x, y)}</strong>`
+                ],
+            hint: 'Komponen x ialah koordinat pertama (i), komponen y ialah koordinat kedua (j). Magnitud = √(x² + y²).',
+            praise: 'Betul! Anda boleh menukar koordinat kepada bentuk vektor.'
+        };
     }
 
-    function showSolution1() {
-        const { x, y } = currentProblems.q1;
-        closeQuestion('q1', false);
-        const sq = x * x + y * y;
-        renderSolution('q1', [
-            `<strong>Langkah 1:</strong> Diberi titik P pada koordinat (${x}, ${y})`,
-            `<strong>Langkah 2:</strong> Vektor OP = xi + yj di mana x=${x} dan y=${y}`,
-            `<strong>Langkah 3:</strong> Oleh itu, OP = <strong>${fmtVec(x, y)}</strong>`,
-            `<strong>Langkah 4:</strong> Magnitud = √(x² + y²) = √(${x * x} + ${y * y}) = √${sq} = <strong>${Math.sqrt(sq).toFixed(2)}</strong>`,
-            `<strong>Jawapan Akhir:</strong> Vektor = ${fmtVec(x, y)}, Magnitud = ${Math.sqrt(sq).toFixed(2)} unit`
-        ]);
+    function makeAdd() {
+        const n = level === 'hard' ? 3 : 2;
+        const names = ['A', 'B', 'C'];
+        const lo = level === 'easy' ? 1 : -6;
+        const terms = [];
+        for (let k = 0; k < n; k++) {
+            terms.push({
+                nm: names[k],
+                s: k === 2 ? -1 : 1,          // hard: A + B - C
+                x: randInt(lo, 6),
+                y: randInt(lo, 6)
+            });
+        }
+        const sx = terms.map(t => t.s * t.x);
+        const sy = terms.map(t => t.s * t.y);
+        const sumX = sx.reduce((a, b) => a + b, 0);
+        const sumY = sy.reduce((a, b) => a + b, 0);
+
+        // Running positions after each term (for the range and the drawing)
+        const pos = [[0, 0]];
+        terms.forEach(tm => { const c = pos[pos.length - 1]; pos.push([c[0] + tm.s * tm.x, c[1] + tm.s * tm.y]); });
+
+        const expr = terms.map((tm, k) => (k === 0 ? '' : (tm.s < 0 ? ' − ' : ' + ')) + tm.nm).join('');
+        const defs = terms.map(tm => `${tm.nm} = ${fmtVec(tm.x, tm.y)}`).join('; ');
+        const cols = [BROWN, GOLD, BLUE];
+
+        return {
+            text: `${defs}. Kira ${expr.trim()} dan tentukan magnitudnya.`,
+            fields: [
+                { key: 'sx', label: 'Komponen i (jumlah)', kind: 'num' },
+                { key: 'sy', label: 'Komponen j (jumlah)', kind: 'num' },
+                { key: 'vec', label: 'Hasil (xi+yj)', kind: 'text' },
+                { key: 'mag', label: 'Magnitud', kind: 'num', tol: 0.011 }
+            ],
+            answers: { sx: sumX, sy: sumY, vec: canonVec(sumX, sumY), mag: magOf(sumX, sumY) },
+            range: rangeFor(pos),
+            legend: terms.map((tm, k) => [tm.s < 0 ? RED : cols[k], (tm.s < 0 ? '−' : '') + tm.nm]).concat([[GREEN, 'Hasil']]),
+            draw(ctx, m, t) {
+                let start = [0, 0];
+                terms.forEach((tm, k) => {
+                    const end = pos[k + 1];
+                    const col = tm.s < 0 ? RED : cols[k];
+                    seg(ctx, m, start, end, win(t, k / (n + 1), (k + 1) / (n + 1)),
+                        { color: col, width: 3.5, head: 12, dash: tm.s < 0 ? [6, 4] : [] });
+                    if (t > (k + 1) / (n + 1)) {
+                        tag(ctx, m, [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2], (tm.s < 0 ? '−' : '') + tm.nm, col, 8, -8);
+                    }
+                    start = end;
+                });
+                seg(ctx, m, [0, 0], pos[n], win(t, n / (n + 1), 1), { color: GREEN, width: 4, head: 15 });
+                if (t > 0.97) tag(ctx, m, pos[n], 'Hasil', GREEN, 10, -10);
+            },
+            steps: [
+                `<strong>Langkah 1:</strong> Komponen i: ${sumStr(sx)} = <strong>${sumX}</strong>`,
+                `<strong>Langkah 2:</strong> Komponen j: ${sumStr(sy)} = <strong>${sumY}</strong>`,
+                `<strong>Langkah 3:</strong> Hasil = <strong>${fmtVec(sumX, sumY)}</strong>`,
+                `<strong>Langkah 4:</strong> Magnitud = √(${sumX}² + ${sumY}²) = √${sumX * sumX + sumY * sumY} = <strong>${magOf(sumX, sumY)} unit</strong>`
+            ],
+            hint: 'Tambah komponen i dengan komponen i, dan j dengan j. Vektor yang ditolak (−C) bermaksud tanda kedua-dua komponennya ditukar.',
+            praise: 'Cemerlang! Penambahan vektor dilakukan komponen demi komponen.'
+        };
+    }
+
+    function makeEqual() {
+        const nm = { easy: ['X', 'Y'], medium: ['A', 'B'], hard: ['P', 'Q'] }[level];
+        const P = [nonZeroInt(-5, 5), randInt(-5, 5)];
+        let Q;
+        const r = Math.random();
+        if (r < 0.45) Q = [P[0], P[1]];                                          // equal
+        else if (level !== 'easy' && r < 0.75) {                                 // parallel, not equal
+            const k = pick([0.5, 1.5, 2, -1, -2]);
+            Q = [round(P[0] * k, 2), round(P[1] * k, 2)];
+        } else Q = [nonZeroInt(-5, 5), randInt(-5, 5)];                          // unrelated
+
+        const same = P[0] === Q[0] && P[1] === Q[1];
+        const cross = round(P[0] * Q[1] - P[1] * Q[0], 6);
+        const par = Math.abs(cross) < 1e-9;
+        const yn = b => (b ? 'ya' : 'tidak');
+
+        const fields = [{ key: 'sama', label: 'Sama?', kind: 'select' }];
+        const answers = { sama: yn(same) };
+        if (level === 'hard') {
+            fields.push({ key: 'selari', label: 'Selari?', kind: 'select' });
+            answers.selari = yn(par);
+        }
+
+        const text = level === 'easy'
+            ? `Diberi X = ${fmtVec(P[0], P[1])} dan Y = ${fmtVec(Q[0], Q[1])}. Adakah X dan Y sama?`
+            : level === 'medium'
+                ? `Diberi A = ${fmtVec(P[0], P[1])} dan B = ${fmtVec(Q[0], Q[1])}. Adakah A dan B sama? Terangkan.`
+                : `Diberi P = ${fmtVec(P[0], P[1])} dan Q = ${fmtVec(Q[0], Q[1])}. Adakah P dan Q selari? Adakah P dan Q sama?`;
+
+        const steps = [
+            `<strong>Langkah 1:</strong> Bandingkan komponen i: ${P[0]} dan ${Q[0]} → ${P[0] === Q[0] ? 'sama' : 'berbeza'}`,
+            `<strong>Langkah 2:</strong> Bandingkan komponen j: ${P[1]} dan ${Q[1]} → ${P[1] === Q[1] ? 'sama' : 'berbeza'}`,
+            `<strong>Jawapan Sama:</strong> <strong>${same ? 'Ya' : 'Tidak'}</strong>`
+        ];
+        if (level === 'hard') {
+            steps.push(`<strong>Selari?</strong> Semak ${P[0]}×${Q[1]} − ${P[1]}×${Q[0]} = ${cross} → <strong>${par ? 'Ya, selari' : 'Tidak selari'}</strong>`);
+        }
+
+        return {
+            text,
+            fields,
+            answers,
+            range: rangeFor([P, Q, [0, 0]]),
+            legend: [[BROWN, nm[0]], [GOLD, nm[1]]],
+            draw(ctx, m, t) {
+                seg(ctx, m, [0, 0], P, win(t, 0, 0.5), { color: BROWN, width: 4, head: 14 });
+                seg(ctx, m, [0, 0], Q, win(t, 0.5, 1), { color: GOLD, width: 4, head: 14 });
+                if (t > 0.95) {
+                    tag(ctx, m, P, nm[0], BROWN, 10, -10);
+                    tag(ctx, m, Q, nm[1], '#9a7b4f', 10, 18);
+                }
+            },
+            steps,
+            hint: 'Dua vektor sama jika komponen i dan j sama. Dua vektor selari jika satu ialah gandaan yang lain: ax·by − ay·bx = 0.',
+            praise: 'Tepat! Anda dapat membezakan vektor sama dan vektor selari.'
+        };
+    }
+
+    function makeScalar() {
+        if (level === 'hard') {
+            // Pythagorean triples keep |v| whole, so the answer for k is exact
+            const trip = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10]]);
+            const vx = trip[0] * (Math.random() < 0.5 ? 1 : -1);
+            const vy = trip[1] * (Math.random() < 0.5 ? 1 : -1);
+            const m0 = trip[2];
+            const k0 = pick([1, 2]);
+            const M = m0 * k0;
+            const kv = [k0 * vx, k0 * vy];
+            return {
+                text: `Diberi v = ${fmtVec(vx, vy)}. Cari nilai k (positif) supaya |kv| = ${M}.`,
+                fields: [{ key: 'k', label: 'Nilai k', kind: 'num' }],
+                answers: { k: k0 },
+                range: rangeFor([[vx, vy], kv]),
+                legend: [[BROWN, 'v'], [GREEN, 'kv']],
+                draw(ctx, m, t) {
+                    seg(ctx, m, [0, 0], [vx, vy], win(t, 0, 0.5), { color: BROWN, width: 4, head: 14 });
+                    seg(ctx, m, [0, 0], kv, win(t, 0.5, 1), { color: GREEN, width: 4, head: 14 });
+                    if (t > 0.95) tag(ctx, m, kv, `kv`, GREEN, 10, -10);
+                },
+                steps: [
+                    `<strong>Langkah 1:</strong> |v| = √(${vx}² + ${vy}²) = √${vx * vx + vy * vy} = <strong>${m0}</strong>`,
+                    `<strong>Langkah 2:</strong> |kv| = |k| × |v| = |k| × ${m0} = ${M}`,
+                    `<strong>Langkah 3:</strong> |k| = ${M} ÷ ${m0} = <strong>${k0}</strong>`,
+                    `<strong>Jawapan:</strong> k = <strong>${k0}</strong> (positif)`
+                ],
+                hint: 'Cari |v| dahulu dengan Teorem Pythagoras. Kemudian gunakan |kv| = |k| × |v|.',
+                praise: 'Hebat! Anda dapat mencari nilai skalar daripada magnitud.'
+            };
+        }
+
+        const k = level === 'easy' ? randInt(2, 5) : pick([-3, -2, -1, 0.5, 1.5, -0.5]);
+        let v = level === 'easy' ? [randInt(1, 5), randInt(1, 5)] : [randInt(-5, 5), randInt(-5, 5)];
+        if (v[0] === 0 && v[1] === 0) v = [1, 2];
+        const kv = [round(k * v[0], 4), round(k * v[1], 4)];
+        return {
+            text: `Diberi v = ${fmtVec(v[0], v[1])}. Kira ${k}v dan tentukan magnitudnya.`,
+            fields: [
+                { key: 'sx', label: 'Komponen i', kind: 'num' },
+                { key: 'sy', label: 'Komponen j', kind: 'num' },
+                { key: 'vec', label: 'Hasil (xi+yj)', kind: 'text' },
+                { key: 'mag', label: 'Magnitud', kind: 'num', tol: 0.011 }
+            ],
+            answers: { sx: kv[0], sy: kv[1], vec: canonVec(kv[0], kv[1]), mag: magOf(kv[0], kv[1]) },
+            range: rangeFor([v, kv]),
+            legend: [[BROWN, 'v'], [GREEN, `${k}v`]],
+            draw(ctx, m, t) {
+                seg(ctx, m, [0, 0], v, win(t, 0, 0.45), { color: BROWN, width: 3.5, head: 12, alpha: 0.9 });
+                seg(ctx, m, [0, 0], kv, win(t, 0.45, 1), { color: GREEN, width: 4, head: 15 });
+                if (t > 0.95) tag(ctx, m, kv, `${k}v`, GREEN, 10, -10);
+            },
+            steps: [
+                `<strong>Langkah 1:</strong> Komponen i: ${k} × ${pv(v[0])} = <strong>${kv[0]}</strong>`,
+                `<strong>Langkah 2:</strong> Komponen j: ${k} × ${pv(v[1])} = <strong>${kv[1]}</strong>`,
+                `<strong>Langkah 3:</strong> ${k}v = <strong>${fmtVec(kv[0], kv[1])}</strong>`,
+                `<strong>Langkah 4:</strong> Magnitud = √(${round(kv[0] * kv[0])} + ${round(kv[1] * kv[1])}) = <strong>${magOf(kv[0], kv[1])} unit</strong>`
+            ],
+            hint: 'Darab setiap komponen dengan k: (k·x) i + (k·y) j. Kemudian magnitud = √((kx)² + (ky)²).',
+            praise: 'Hebat! Anda telah mendarab vektor dengan skalar dengan betul.'
+        };
+    }
+
+    const MAKERS = { express: makeExpress, add: makeAdd, equal: makeEqual, scalar: makeScalar };
+
+    /* ==========================================================
+       PRACTICE: DRAWING AND ANIMATION
+       ========================================================== */
+    function drawPractice(t) {
+        const vp = pc.vp;
+        if (!vp || !prob) return;
+        const { ctx, size } = vp;
+        const m = makeMap(size, prob.range);
+        drawPlane(ctx, size, prob.range, m);
+        prob.draw(ctx, m, t);
+    }
+
+    function playDiagram(dur = 1500) {
+        cancelAnimationFrame(pc.raf);
+        if (!pc.vp) return;
+        if (reduce) { drawPractice(1); return; }
+        const t0 = performance.now();
+        const f = now => {
+            const p = clamp((now - t0) / dur, 0, 1);
+            drawPractice(1 - Math.pow(1 - p, 3));
+            if (p < 1) pc.raf = requestAnimationFrame(f);
+        };
+        pc.raf = requestAnimationFrame(f);
+    }
+
+    function initPracticeCanvas() {
+        pc.vp = sizeCanvas(pc.canvas);
+        playDiagram();
     }
 
     /* ==========================================================
-       QUESTION 2 & 3: MULTI-STEP GRADING
+       PRACTICE: UI, GRADING, FLOW
        ========================================================== */
-    function gradeMulti(key, ids, exp, labels, okMsg) {
-        const st = qState[key];
-        if (st.closed) { feedback(key + 'Feedback', 'info', 'Soalan ini sudah selesai. Tekan "Soalan Baharu" untuk teruskan.'); return; }
+    function buildFields(fields) {
+        $('pInputs').innerHTML = fields.map(f => {
+            const id = 'f_' + f.key;
+            if (f.kind === 'select') {
+                return `<div class="input-group"><label class="input-label" for="${id}">${f.label}</label>
+                    <select id="${id}" class="input-field"><option value="">— pilih —</option><option value="ya">Ya</option><option value="tidak">Tidak</option></select></div>`;
+            }
+            if (f.kind === 'text') {
+                return `<div class="input-group"><label class="input-label" for="${id}">${f.label}</label>
+                    <input type="text" id="${id}" class="input-field" placeholder="cth: 3i+4j" autocomplete="off"></div>`;
+            }
+            return `<div class="input-group"><label class="input-label" for="${id}">${f.label}</label>
+                    <input type="number" step="any" id="${id}" class="input-field" placeholder="Jawapan:"></div>`;
+        }).join('');
+    }
 
-        const [i1, i2, ia, im] = ids.map($);
-        const v1 = parseInt(i1.value, 10), v2 = parseInt(i2.value, 10);
-        const va = normInput(ia.value), vm = parseFloat(im.value);
+    function readField(f) {
+        const el = $('f_' + f.key);
+        return f.kind === 'num' ? parseFloat(el.value) : el.value;
+    }
 
-        const ok1 = v1 === exp.s1, ok2 = v2 === exp.s2;
-        const oka = va === exp.ans, okm = Math.abs(vm - exp.mag) < 0.2;
-        flag(i1, ok1); flag(i2, ok2); flag(ia, oka); flag(im, okm);
+    function gradeProblem(p) {
+        const marks = {}, mistakes = [];
+        p.fields.forEach(f => {
+            const v = readField(f), exp = p.answers[f.key];
+            let ok;
+            if (f.kind === 'num') ok = !Number.isNaN(v) && Math.abs(v - exp) <= (f.tol ?? 1e-6);
+            else if (f.kind === 'text') ok = normInput(v) === exp;
+            else ok = v === exp;
+            marks[f.key] = ok;
+            if (!ok) mistakes.push(f.label);
+        });
+        return { ok: mistakes.length === 0, marks, mistakes };
+    }
 
-        if (ok1 && ok2 && oka && okm) {
-            closeQuestion(key, true);
-            feedback(key + 'Feedback', 'ok', okMsg);
-            burst($(key + 'Feedback'));
+    function newProblem() {
+        qNo++;
+        const type = pick(PRACTICE_TYPES);
+        prob = MAKERS[type]();
+        prob.type = type;
+        pState = { attempts: 0, closed: false };
+
+        $('pTitle').textContent = `Soalan ${qNo}`;
+        $('pType').textContent = `${TYPE_LABEL[type]} • ${LEVEL_LABEL[level]}`;
+        $('pProblem').innerHTML = prob.text;
+        buildFields(prob.fields);
+        $('pLegend').innerHTML = prob.legend.map(([c, l]) => `<span style="--c:${c}">${l}</span>`).join('');
+        $('pFeedback').classList.remove('show');
+        $('pHint').classList.remove('show');
+        $('pSolution').classList.remove('show');
+        playDiagram();
+    }
+
+    function checkPractice() {
+        if (!prob) return;
+        if (pState.closed) {
+            feedback('pFeedback', 'info', 'Soalan ini sudah selesai. Tekan "Soalan Seterusnya" untuk teruskan.');
+            return;
+        }
+        const res = gradeProblem(prob);
+        prob.fields.forEach(f => flag($('f_' + f.key), res.marks[f.key]));
+        if (res.ok) {
+            closeProblem(true);
+            feedback('pFeedback', 'ok', '✓ ' + prob.praise);
+            burst($('pFeedback'));
         } else {
-            st.attempts++;
-            const mistakes = [];
-            if (!ok1) mistakes.push(labels[0]);
-            if (!ok2) mistakes.push(labels[1]);
-            if (!oka) mistakes.push('Bentuk vektor akhir');
-            if (!okm) mistakes.push('Magnitud');
-            feedback(key + 'Feedback', 'bad', `✗ Sila semak: ${mistakes.join(', ')}. Tekan "Tunjuk Penyelesaian" untuk bantuan.`);
+            pState.attempts++;
+            feedback('pFeedback', 'bad', `✗ Sila semak: ${res.mistakes.join(', ')}. Tekan "Petua" atau "Tunjukkan Penyelesaian" untuk bantuan.`);
         }
     }
 
-    function generateNewQ2() {
-        currentProblems.q2 = { a1: randInt(-5, 5), a2: randInt(-5, 5), b1: randInt(-5, 5), b2: randInt(-5, 5) };
-        const { a1, a2, b1, b2 } = currentProblems.q2;
-        qState.q2 = newState();
-        $('q2Problem').innerHTML = `Diberi A = ${fmtVec(a1, a2)} dan B = ${fmtVec(b1, b2)}. Kira A + B dan tentukan magnitudnya.`;
-        resetFields(['q2Step1', 'q2Step2', 'q2Answer', 'q2Magnitude']);
-        $('q2Feedback').classList.remove('show');
-        $('q2Solution').classList.remove('show');
+    function showHint() {
+        if (!prob) return;
+        const h = $('pHint');
+        h.innerHTML = '💡 ' + prob.hint;
+        h.classList.remove('show');
+        void h.offsetWidth;
+        h.classList.add('show');
     }
 
-    function q2Expected() {
-        const { a1, a2, b1, b2 } = currentProblems.q2;
-        const s1 = a1 + b1, s2 = a2 + b2;
-        return { s1, s2, ans: canonVec(s1, s2), mag: parseFloat(Math.sqrt(s1 * s1 + s2 * s2).toFixed(2)) };
+    function showSolution() {
+        if (!prob) return;
+        closeProblem(false);
+        renderSolution('p', prob.steps);
     }
 
-    function checkQuestion2() {
-        gradeMulti('q2', ['q2Step1', 'q2Step2', 'q2Answer', 'q2Magnitude'], q2Expected(),
-            ['Langkah 1 (penambahan i)', 'Langkah 2 (penambahan j)'],
-            '✓ Sempurna! Semua langkah betul. Anda memahami penambahan vektor dengan baik!');
-    }
-
-    function showSolution2() {
-        const { a1, a2, b1, b2 } = currentProblems.q2;
-        const s1 = a1 + b1, s2 = a2 + b2, sq = s1 * s1 + s2 * s2;
-        closeQuestion('q2', false);
-        renderSolution('q2', [
-            `<strong>Diberi:</strong> A = ${fmtVec(a1, a2)}, B = ${fmtVec(b1, b2)}`,
-            `<strong>Langkah 1:</strong> Tambah komponen i: ${a1} + ${b1} = <strong>${s1}</strong>`,
-            `<strong>Langkah 2:</strong> Tambah komponen j: ${a2} + ${b2} = <strong>${s2}</strong>`,
-            `<strong>Langkah 3:</strong> Oleh itu, A + B = <strong>${fmtVec(s1, s2)}</strong>`,
-            `<strong>Langkah 4:</strong> Magnitud = √(${s1}² + ${s2}²) = √(${s1 * s1} + ${s2 * s2}) = √${sq} = <strong>${Math.sqrt(sq).toFixed(2)} unit</strong>`
-        ]);
-    }
-
-    function generateNewQ3() {
-        currentProblems.q3 = { k: randInt(1, 5), x: randInt(-5, 4), y: randInt(-5, 4) };
-        const { k, x, y } = currentProblems.q3;
-        qState.q3 = newState();
-        $('q3Problem').innerHTML = `Diberi v = ${fmtVec(x, y)}. Kira ${k}v dan tentukan magnitudnya.`;
-        resetFields(['q3Step1', 'q3Step2', 'q3Answer', 'q3Magnitude']);
-        $('q3Feedback').classList.remove('show');
-        $('q3Solution').classList.remove('show');
-    }
-
-    function q3Expected() {
-        const { k, x, y } = currentProblems.q3;
-        const s1 = k * x, s2 = k * y;
-        return { s1, s2, ans: canonVec(s1, s2), mag: parseFloat(Math.sqrt(s1 * s1 + s2 * s2).toFixed(2)) };
-    }
-
-    function checkQuestion3() {
-        gradeMulti('q3', ['q3Step1', 'q3Step2', 'q3Answer', 'q3Magnitude'], q3Expected(),
-            ['Langkah 1 (pendaraban i)', 'Langkah 2 (pendaraban j)'],
-            '✓ Luar biasa! Anda telah menguasai pendaraban skalar dengan sempurna!');
-    }
-
-    function showSolution3() {
-        const { k, x, y } = currentProblems.q3;
-        const s1 = k * x, s2 = k * y, sq = s1 * s1 + s2 * s2;
-        closeQuestion('q3', false);
-        renderSolution('q3', [
-            `<strong>Diberi:</strong> v = ${fmtVec(x, y)}, Cari: ${k}v`,
-            `<strong>Langkah 1:</strong> Darabkan komponen i: ${k} × ${x} = <strong>${s1}</strong>`,
-            `<strong>Langkah 2:</strong> Darabkan komponen j: ${k} × ${y} = <strong>${s2}</strong>`,
-            `<strong>Langkah 3:</strong> Oleh itu, ${k}v = <strong>${fmtVec(s1, s2)}</strong>`,
-            `<strong>Langkah 4:</strong> Magnitud = √(${s1}² + ${s2}²) = √(${s1 * s1} + ${s2 * s2}) = √${sq} = <strong>${Math.sqrt(sq).toFixed(2)} unit</strong>`
-        ]);
+    function bindPractice() {
+        pc.canvas = $('pCanvas');
+        document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', () => {
+            level = b.dataset.level;
+            document.querySelectorAll('.diff-btn').forEach(x => {
+                const on = x === b;
+                x.classList.toggle('active', on);
+                x.setAttribute('aria-pressed', on);
+            });
+            newProblem();
+        }));
+        $('btnCheck').addEventListener('click', checkPractice);
+        $('btnHintP').addEventListener('click', showHint);
+        $('btnSolution').addEventListener('click', showSolution);
+        $('btnNext').addEventListener('click', newProblem);
+        newProblem();
     }
 
     /* ==========================================================
@@ -2252,6 +2519,7 @@
             moveIndicator();
             if (document.getElementById('concept2').classList.contains('active')) initLab();
             if (document.getElementById('concept3').classList.contains('active')) initAdd();
+            if (document.getElementById('practice').classList.contains('active')) initPracticeCanvas();
         });
 
         // Staggered reveal: index each block among its siblings
@@ -2328,9 +2596,7 @@
 
         // Practice: start
         updateScore();
-        generateNewQ1();
-        generateNewQ2();
-        generateNewQ3();
+        bindPractice();
 
         buildHeroGrid();
         initBackground();
