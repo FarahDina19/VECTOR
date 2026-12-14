@@ -38,7 +38,7 @@ S.append(dict(id='02-problem-discovery', title='Kenal Pasti Masalah (Problem Dis
  objective='Nyatakan soalan yang boleh dimodelkan dengan matematik.',
  narration='Bayangkan kopi baru dibancuh pada suhu 80 darjah Celsius, dalam bilik pada suhu 24 darjah. Kita mahu tahu bila kopi sampai 38 darjah. Semua nilai ini ialah andaian untuk belajar, bukan bacaan sebenar.',
  on_screen=['80°C → ? → 38°C', 'Suhu bilik: 24°C', 'Nilai andaian (rekaan)'],
- visuals=['Cawan dengan termometer berlabel', 'Dua kotak: "Diketahui" dan "Dicari"'], transition='Cut', math=[]))
+ visuals=['Cawan dengan termometer berlabel', 'Dua kotak: "Diketahui" dan "Dicari"'], transition='Cut', math=[], assets=['output/section-02-problem-discovery.mp4 (silent, 1920x1080, 30 fps, 25 s)'], status='rendered', notes=['0-2 s: kopi dan termometer.', '1-7 s: turus naik ke 80°C.', '2 s: kotak Diketahui masuk.', '7.5 s: garis 24°C bilik.', '12 s: garis 38°C dan kotak Dicari masuk.', '20 s: nota andaian rekaan.']))
 S.append(dict(id='03-math-bridge', title='Dari Kehidupan ke Matematik (Everyday Life to Mathematics)', duration_s=40,
  objective='Tukar situasi kepada jadual dan graf.',
  narration='Kita catat suhu setiap 10 minit. Pada 0 minit, suhu ialah 80 darjah. Pada 10 minit, 52 darjah. Pada 20 minit, 38 darjah. Pada 30 minit, 31 darjah. Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan.',

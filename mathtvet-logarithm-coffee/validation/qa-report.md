@@ -10,3 +10,13 @@ File: output/section-01-real-life-hook.mp4
   - The steam/title overlap on the "Kopi semakin sejuk..." on-screen line is slight; consider moving the on-screen title up ~30 px.
   - Pillow + FFmpeg renderer only; Remotion, Manim and matplotlib are not installed here.
 - Status: rendered (silent review draft). Not "verified" for classroom use until human review and narration.
+
+# QA report: Section 02 (Problem Discovery), review draft
+
+File: output/section-02-problem-discovery.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 750 frames, 25.000 s, no audio stream (silent).
+- Numbers shown: 80 °C, 24 °C, 38 °C, all hypothetical (see math-check.md). No formula shown; "t = ?" is the unknown.
+- Visual checks (contact sheet and frames at 9 s, 16 s, 23 s): labels do not overlap; the 38 °C line and "t = ?" are readable; tag "Nilai andaian (rekaan)..." sits above the caption band.
+- Captions: burned-in BM in bottom band, timed from project.json cues. Sidecar captions.srt is provisional (no voice track).
+- Known limitations: no narration audio (no TTS installed); event timings (2, 7.5, 12, 20 s) are fixed, not aligned to speech.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.

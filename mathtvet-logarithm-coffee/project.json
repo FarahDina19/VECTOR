@@ -89,6 +89,18 @@
       ],
       "transition": "Cut",
       "math": [],
+      "assets": [
+        "output/section-02-problem-discovery.mp4 (silent, 1920x1080, 30 fps, 25 s)"
+      ],
+      "status": "rendered",
+      "notes": [
+        "0-2 s: kopi dan termometer.",
+        "1-7 s: turus naik ke 80°C.",
+        "2 s: kotak Diketahui masuk.",
+        "7.5 s: garis 24°C bilik.",
+        "12 s: garis 38°C dan kotak Dicari masuk.",
+        "20 s: nota andaian rekaan."
+      ],
       "cues": [
         {
           "start_s": 0.0,
@@ -110,10 +122,7 @@
           "end_s": 25.0,
           "text": "Semua nilai ini ialah andaian untuk belajar, bukan bacaan sebenar."
         }
-      ],
-      "notes": [],
-      "assets": [],
-      "status": "planned"
+      ]
     },
     {
       "id": "03-math-bridge",
