@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:07,159
+Ukur beza suhu kopi dengan suhu bilik.
+
+2
+00:00:07,159 --> 00:00:13,295
+Pada mulanya bezanya ialah 56 darjah.
+
+3
+00:00:13,295 --> 00:00:22,500
+Selepas 10 minit, beza tinggal separuh, iaitu 28 darjah.
+
+4
+00:00:22,500 --> 00:00:28,636
+Selepas 20 minit, tinggal 14 darjah.
+
+5
+00:00:28,636 --> 00:00:37,841
+Setiap 10 minit, beza didarab dengan satu per dua.
+
+6
+00:00:37,841 --> 00:00:45,000
+Corak ini dipanggil pereputan eksponen (exponential decay).

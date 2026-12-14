@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,333
+Bayangkan kopi baru dibancuh pada suhu 80 darjah Celsius, dalam bilik
+
+2
+00:00:08,333 --> 00:00:11,364
+pada suhu 24 darjah.
+
+3
+00:00:11,364 --> 00:00:17,424
+Kita mahu tahu bila kopi sampai 38 darjah.
+
+4
+00:00:17,424 --> 00:00:25,000
+Semua nilai ini ialah andaian untuk belajar, bukan bacaan sebenar.

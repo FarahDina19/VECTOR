@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:08,462
+Formula model ialah T(t) sama dengan 24 tambah 56 darab satu
+
+2
+00:00:08,462 --> 00:00:13,077
+per dua, dipangkat t per 10.
+
+3
+00:00:13,077 --> 00:00:20,769
+T(t) ialah suhu kopi pada masa t, dalam darjah Celsius.
+
+4
+00:00:20,769 --> 00:00:23,846
+24 ialah suhu bilik.
+
+5
+00:00:23,846 --> 00:00:28,462
+56 ialah beza suhu pada mulanya.
+
+6
+00:00:28,462 --> 00:00:36,154
+Satu per dua ialah faktor separuh bagi setiap 10 minit.
+
+7
+00:00:36,154 --> 00:00:40,000
+t ialah masa dalam minit.

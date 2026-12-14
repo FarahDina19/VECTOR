@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:06,486
+Kita catat suhu setiap 10 minit.
+
+2
+00:00:06,486 --> 00:00:14,054
+Pada 0 minit, suhu ialah 80 darjah.
+
+3
+00:00:14,054 --> 00:00:19,459
+Pada 10 minit, 52 darjah.
+
+4
+00:00:19,459 --> 00:00:24,865
+Pada 20 minit, 38 darjah.
+
+5
+00:00:24,865 --> 00:00:30,270
+Pada 30 minit, 31 darjah.
+
+6
+00:00:30,270 --> 00:00:40,000
+Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan.
