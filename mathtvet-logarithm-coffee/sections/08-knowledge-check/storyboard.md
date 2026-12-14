@@ -1,7 +1,7 @@
 # Semak Kefahaman (Knowledge Check)
 
 Duration: 30 s
-Status: planned
+Status: rendered
 
 Objective: Uji kefahaman dengan menggunakan model untuk meramal suhu.
 
@@ -22,7 +22,12 @@ Math:
 - T(30) = 24 + 56 × (1/2)^3 = 24 + 56/8 = 24 + 7 = 31 °C
 
 Timeline notes:
-- (belum ditetapkan)
+- 0-6 s: soalan dan pilihan A (19 °C) dan B (31 °C).
+- 6 s: "Fikir dahulu" (jeda; kad soalan berdenyut).
+- 7.5 s: baris 3 tempoh × 10 minit = 30 minit → (1/2)³.
+- 14 s: Beza = 56 × (1/2)³ = 56 ÷ 8 = 7 °C.
+- 19 s: T = 24 + 7 = 31 °C.
+- 26 s: pilihan B disahkan betul.
 
 Cues:
 - 0.0-6.136 s: Selepas 30 minit, berapakah suhu kopi dalam model ini?
@@ -32,4 +37,4 @@ Cues:
 - 19.091-25.909 s: Maka suhu ialah 24 tambah 7, iaitu 31 darjah Celsius.
 - 25.909-30.0 s: Pilihan B ialah jawapan yang betul.
 
-Assets: belum ada
+Assets: output/section-08-knowledge-check.mp4 (silent, 1920x1080, 30 fps, 30 s)

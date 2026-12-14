@@ -77,3 +77,13 @@ File: output/section-07-real-life-application.mp4
 - Visual checks (frames at 20 s and 22 s, plus the final frame): the 20-minute label is moved off the curve with a leader line; long captions wrap onto two lines instead of being cut at the frame edge.
 - Known limitations: no narration audio; event times (0.5, 2–13, 8, 13, 16 s) are fixed in the renderer, not aligned to speech.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 08 (Knowledge Check), review draft
+
+File: output/section-08-knowledge-check.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 900 frames, 30.000 s, silent.
+- Working checked against math-check.md: T(30) = 24 + 56·(1/2)³ = 24 + 56/8 = 24 + 7 = 31 °C; excess 56 ÷ 8 = 7 °C. Option B (31 °C) is correct; option A (19 °C) does not match the model.
+- Visual checks (frames at 16 s and 27 s): options, working lines and final answer do not overlap; captions sit in the bottom band; the question card pulses during the "Fikir dahulu" pause.
+- Pedagogy: the options and question appear first, then the working, then the answer, matching the narration's pause-then-reveal design.
+- Known limitations: no narration audio; reveal times (6, 7.5, 14, 19, 26 s) are taken from narration word positions, not measured speech; the pause is a fixed design choice.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.
