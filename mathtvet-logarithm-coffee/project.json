@@ -205,6 +205,19 @@
       "math": [
         "Beza: 56 → 28 → 14 → 7 (setiap 10 minit darab 1/2)"
       ],
+      "assets": [
+        "output/section-04-concept-visualisation.mp4 (silent, 1920x1080, 30 fps, 45 s)"
+      ],
+      "status": "rendered",
+      "notes": [
+        "3 s: bar 56 °C muncul.",
+        "11 s: bar 28 °C, \"× 1/2\".",
+        "18.5 s: bar 14 °C.",
+        "26 s: bar 7 °C (30 min).",
+        "30-36 s: lengkung beza dilukis; titik 0, 10, 20, 30 min.",
+        "36 s: \"× 1/2 setiap 10 minit\".",
+        "40 s: nama konsep \"Pereputan eksponen (exponential decay)\"."
+      ],
       "cues": [
         {
           "start_s": 0.0,
@@ -236,10 +249,7 @@
           "end_s": 45.0,
           "text": "Corak ini dipanggil pereputan eksponen (exponential decay)."
         }
-      ],
-      "notes": [],
-      "assets": [],
-      "status": "planned"
+      ]
     },
     {
       "id": "05-formula-breakdown",

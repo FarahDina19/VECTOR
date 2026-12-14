@@ -49,7 +49,7 @@ S.append(dict(id='04-concept-visualisation', title='Visualisasi Konsep (Concept 
  objective='Fahami corak: beza suhu berkurang separuh setiap 10 minit.',
  narration='Ukur beza suhu kopi dengan suhu bilik. Pada mulanya bezanya ialah 56 darjah. Selepas 10 minit, beza tinggal separuh, iaitu 28 darjah. Selepas 20 minit, tinggal 14 darjah. Setiap 10 minit, beza didarab dengan satu per dua. Corak ini dipanggil pereputan eksponen (exponential decay).',
  on_screen=['Beza = suhu kopi - suhu bilik', '56 → 28 → 14', '× 1/2 setiap 10 minit'],
- visuals=['Bar beza suhu yang separuh-separuh', 'Lengkung dengan titik pada 0, 10 dan 20 minit'], transition='Dissolve', math=['Beza: 56 → 28 → 14 → 7 (setiap 10 minit darab 1/2)']))
+ visuals=['Bar beza suhu yang separuh-separuh', 'Lengkung dengan titik pada 0, 10 dan 20 minit'], transition='Dissolve', math=['Beza: 56 → 28 → 14 → 7 (setiap 10 minit darab 1/2)'], assets=['output/section-04-concept-visualisation.mp4 (silent, 1920x1080, 30 fps, 45 s)'], status='rendered', notes=['3 s: bar 56 °C muncul.', '11 s: bar 28 °C, "× 1/2".', '18.5 s: bar 14 °C.', '26 s: bar 7 °C (30 min).', '30-36 s: lengkung beza dilukis; titik 0, 10, 20, 30 min.', '36 s: "× 1/2 setiap 10 minit".', '40 s: nama konsep "Pereputan eksponen (exponential decay)".']))
 S.append(dict(id='05-formula-breakdown', title='Kenali Formula (Formula Breakdown)', duration_s=40,
  objective='Kenal pasti maksud dan unit setiap simbol dalam formula.',
  narration='Formula model ialah T(t) sama dengan 24 tambah 56 darab satu per dua, dipangkat t per 10. T(t) ialah suhu kopi pada masa t, dalam darjah Celsius. 24 ialah suhu bilik. 56 ialah beza suhu pada mulanya. Satu per dua ialah faktor separuh bagi setiap 10 minit. t ialah masa dalam minit.',

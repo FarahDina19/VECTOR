@@ -29,3 +29,13 @@ File: output/section-03-math-bridge.mp4
 - Visual checks (contact sheet and frame at 36 s): axis labels, point labels, annotations and the 24 °C reference line do not overlap; captions match cues.
 - Known limitations: no narration audio; reveal times (4, 9, 14, 19, 30 s) are fixed in the renderer, not aligned to speech.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 04 (Concept Visualisation), review draft
+
+File: output/section-04-concept-visualisation.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 1350 frames, 45.000 s, silent.
+- Maths checked against math-check.md: excess temperature 56 → 28 → 14 → 7 °C at 0, 10, 20, 30 min (each step × 1/2). The curve 56·(1/2)^(t/10) passes through the labelled dots.
+- Visual checks (contact sheet, frames at 20 s and 42 s): bar labels, "× 1/2" arrows and the banner clear the bars and curve; header and axis labels do not overlap.
+- Captions: burned-in BM, timed from project.json cues. Sidecar captions.srt is provisional.
+- Known limitations: no narration audio; reveal times (3, 11, 18.5, 26, 30, 36, 40 s) are fixed in the renderer, not aligned to speech. The 30-minute bar (7 °C) is not in the narration; it is kept for the pattern.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.

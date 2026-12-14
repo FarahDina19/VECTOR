@@ -1,7 +1,7 @@
 # Visualisasi Konsep (Concept Visualisation)
 
 Duration: 45 s
-Status: planned
+Status: rendered
 
 Objective: Fahami corak: beza suhu berkurang separuh setiap 10 minit.
 
@@ -22,7 +22,13 @@ Math:
 - Beza: 56 → 28 → 14 → 7 (setiap 10 minit darab 1/2)
 
 Timeline notes:
-- (belum ditetapkan)
+- 3 s: bar 56 °C muncul.
+- 11 s: bar 28 °C, "× 1/2".
+- 18.5 s: bar 14 °C.
+- 26 s: bar 7 °C (30 min).
+- 30-36 s: lengkung beza dilukis; titik 0, 10, 20, 30 min.
+- 36 s: "× 1/2 setiap 10 minit".
+- 40 s: nama konsep "Pereputan eksponen (exponential decay)".
 
 Cues:
 - 0.0-7.159 s: Ukur beza suhu kopi dengan suhu bilik.
@@ -32,4 +38,4 @@ Cues:
 - 28.636-37.841 s: Setiap 10 minit, beza didarab dengan satu per dua.
 - 37.841-45.0 s: Corak ini dipanggil pereputan eksponen (exponential decay).
 
-Assets: belum ada
+Assets: output/section-04-concept-visualisation.mp4 (silent, 1920x1080, 30 fps, 45 s)
