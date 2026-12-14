@@ -60,7 +60,7 @@ S.append(dict(id='06-worked-solution', title='Penyelesaian Langkah demi Langkah 
  objective='Selesaikan T(t) = 38 untuk mencari t menggunakan logaritma.',
  narration='Mula dengan formula, gantikan T dengan 38. Tolak 24: 14 sama dengan 56 darab satu per dua dipangkat t per 10. Bahagi dengan 56: satu per empat sama dengan satu per dua dipangkat t per 10. Kerana satu per empat ialah satu per dua kuasa dua, t per 10 ialah 2. Maka t ialah 20 minit. Dengan logaritma, t per 10 ialah ln satu per empat dibahagi ln satu per dua, iaitu 2. Semak: 24 tambah 56 darab satu per empat ialah 38.',
  on_screen=['38 = 24 + 56 × (1/2)^(t/10)', '14 = 56 × (1/2)^(t/10)', '1/4 = (1/2)^(t/10)', 't/10 = ln(1/4) / ln(1/2) = 2', 't = 20 minit'],
- visuals=['Setiap baris muncul satu per satu', 'Bar tolak 24 dan bahagi 56 dianimasikan'], transition='Fade antara baris',
+ visuals=['Setiap baris muncul satu per satu', 'Bar tolak 24 dan bahagi 56 dianimasikan'], transition='Fade antara baris', assets=['output/section-06-worked-solution.mp4 (silent, 1920x1080, 30 fps, 80 s)'], status='rendered', notes=['Baris muncul mengikut kedudukan perkataan pencetus dalam narasi: 2.9 s gantikan; 6.7 s tolak 24; 20.2 s bahagi 56; 42.4 s (1/2)^2; 49.2 s t = 20 minit; 54 s ln; 63.6 s bahagi ln(1/2); 70.4 s semakan.', 'Baris semasa diserlahkan; jawapan t = 20 minit kekal menyala.'],
  math=['38 = 24 + 56(1/2)^(t/10)', '14 = 56(1/2)^(t/10)', '1/4 = (1/2)^(t/10)  [1/4 = (1/2)^2]', 'ln(1/4) = (t/10) ln(1/2)', 't/10 = ln(1/4)/ln(1/2) = 2', 't = 20 minit', 'Semakan: T(20) = 24 + 56/4 = 38']))
 S.append(dict(id='07-real-life-application', title='Kembali ke Kehidupan (Back to Everyday Life)', duration_s=25,
  objective='Tafsir jawapan dan had model.',

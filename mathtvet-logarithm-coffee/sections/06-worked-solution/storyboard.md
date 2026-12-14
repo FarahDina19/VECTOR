@@ -1,7 +1,7 @@
 # Penyelesaian Langkah demi Langkah (Step-by-Step Solution)
 
 Duration: 80 s
-Status: planned
+Status: rendered
 
 Objective: Selesaikan T(t) = 38 untuk mencari t menggunakan logaritma.
 
@@ -30,7 +30,8 @@ Math:
 - Semakan: T(20) = 24 + 56/4 = 38
 
 Timeline notes:
-- (belum ditetapkan)
+- Baris muncul mengikut kedudukan perkataan pencetus dalam narasi: 2.9 s gantikan; 6.7 s tolak 24; 20.2 s bahagi 56; 42.4 s (1/2)^2; 49.2 s t = 20 minit; 54 s ln; 63.6 s bahagi ln(1/2); 70.4 s semakan.
+- Baris semasa diserlahkan; jawapan t = 20 minit kekal menyala.
 
 Cues:
 - 0.0-6.747 s: Mula dengan formula, gantikan T dengan 38.
@@ -45,4 +46,4 @@ Cues:
 - 64.578-70.361 s: ln satu per dua, iaitu 2.
 - 70.361-80.0 s: Semak: 24 tambah 56 darab satu per empat ialah 38.
 
-Assets: belum ada
+Assets: output/section-06-worked-solution.mp4 (silent, 1920x1080, 30 fps, 80 s)

@@ -337,6 +337,14 @@
         "Bar tolak 24 dan bahagi 56 dianimasikan"
       ],
       "transition": "Fade antara baris",
+      "assets": [
+        "output/section-06-worked-solution.mp4 (silent, 1920x1080, 30 fps, 80 s)"
+      ],
+      "status": "rendered",
+      "notes": [
+        "Baris muncul mengikut kedudukan perkataan pencetus dalam narasi: 2.9 s gantikan; 6.7 s tolak 24; 20.2 s bahagi 56; 42.4 s (1/2)^2; 49.2 s t = 20 minit; 54 s ln; 63.6 s bahagi ln(1/2); 70.4 s semakan.",
+        "Baris semasa diserlahkan; jawapan t = 20 minit kekal menyala."
+      ],
       "math": [
         "38 = 24 + 56(1/2)^(t/10)",
         "14 = 56(1/2)^(t/10)",
@@ -402,10 +410,7 @@
           "end_s": 80.0,
           "text": "Semak: 24 tambah 56 darab satu per empat ialah 38."
         }
-      ],
-      "notes": [],
-      "assets": [],
-      "status": "planned"
+      ]
     },
     {
       "id": "07-real-life-application",

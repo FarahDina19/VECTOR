@@ -49,3 +49,21 @@ File: output/section-05-formula-breakdown.mp4
 - Captions: burned-in BM, timed from project.json cues. Sidecar captions.srt is provisional.
 - Known limitations: no narration audio; reveal and card times (3–9 s, 13, 17.5, 22, 27, 32, 36 s) are fixed in the renderer, not aligned to speech. The superscript uses a simple font layout, not typeset maths (no LaTeX/KaTeX available here).
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 06 (Step-by-Step Solution), review draft
+
+File: output/section-06-worked-solution.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 2400 frames, 80.000 s, silent.
+- Every line checked against math-check.md:
+  - 38 = 24 + 56(1/2)^(t/10): gantikan T = 38 ✓
+  - 14 = 56(1/2)^(t/10): tolak 24 ✓
+  - 1/4 = (1/2)^(t/10): bahagi 56 ✓
+  - (1/2)^2 = (1/2)^(t/10), so t/10 = 2 ✓
+  - t = 20 minit (darab 10) ✓
+  - ln(1/4) = (t/10) ln(1/2); t/10 = ln(1/4)/ln(1/2) = 2 ✓
+  - Semakan: T(20) = 24 + 56/4 = 38 ✓
+- Visual checks (contact sheet, frame at 74 s): rows do not overlap; the current step and the answer stay bright; earlier steps dim.
+- Row reveal times follow the narration's word positions (the same timing model as the cues). Captions are timed from project.json.
+- Fixed in this pass: a bug where every row dimmed after the final check line appeared.
+- Known limitations: no narration audio; the maths is shown as plain text, not typeset (no LaTeX/KaTeX here); "⇒", "²" and "✓" rely on DejaVu glyphs.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.
