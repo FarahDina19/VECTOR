@@ -26,7 +26,7 @@
     {
       "id": "01-real-life-hook",
       "title": "Situasi Harian (Everyday Life Hook)",
-      "duration_s": 24,
+      "duration_s": 15.0,
       "objective": "Kenal situasi harian: kopi panas yang semakin sejuk. Tiada formula dalam adegan pembukaan.",
       "narration": "Pernah buat kopi, tetapi terpaksa tunggu kerana terlalu panas? Selepas beberapa minit, kopi semakin sejuk. Adakah kita boleh anggarkan masa menunggu?",
       "on_screen": [
@@ -44,17 +44,17 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 7.0,
+          "end_s": 4.375,
           "text": "Pernah buat kopi, tetapi terpaksa tunggu kerana terlalu panas?"
         },
         {
-          "start_s": 7.0,
-          "end_s": 14.0,
+          "start_s": 4.375,
+          "end_s": 8.75,
           "text": "Selepas beberapa minit, kopi semakin sejuk."
         },
         {
-          "start_s": 14.0,
-          "end_s": 23.6,
+          "start_s": 8.75,
+          "end_s": 14.75,
           "text": "Adakah kita boleh anggarkan masa menunggu?"
         }
       ],
@@ -75,7 +75,7 @@
     {
       "id": "02-problem-discovery",
       "title": "Kenal Pasti Masalah (Problem Discovery)",
-      "duration_s": 25,
+      "duration_s": 20.5,
       "objective": "Nyatakan soalan yang boleh dimodelkan dengan matematik.",
       "narration": "Bayangkan kopi baru dibancuh pada suhu 80 darjah Celsius, dalam bilik pada suhu 24 darjah. Kita mahu tahu bila kopi sampai 38 darjah. Semua nilai ini ialah andaian untuk belajar, bukan bacaan sebenar.",
       "on_screen": [
@@ -104,22 +104,22 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 8.333,
+          "end_s": 6.833,
           "text": "Bayangkan kopi baru dibancuh pada suhu 80 darjah Celsius, dalam bilik"
         },
         {
-          "start_s": 8.333,
-          "end_s": 11.364,
+          "start_s": 6.833,
+          "end_s": 9.318,
           "text": "pada suhu 24 darjah."
         },
         {
-          "start_s": 11.364,
-          "end_s": 17.424,
+          "start_s": 9.318,
+          "end_s": 14.288,
           "text": "Kita mahu tahu bila kopi sampai 38 darjah."
         },
         {
-          "start_s": 17.424,
-          "end_s": 25.0,
+          "start_s": 14.288,
+          "end_s": 20.5,
           "text": "Semua nilai ini ialah andaian untuk belajar, bukan bacaan sebenar."
         }
       ]
@@ -127,7 +127,7 @@
     {
       "id": "03-math-bridge",
       "title": "Dari Kehidupan ke Matematik (Everyday Life to Mathematics)",
-      "duration_s": 40,
+      "duration_s": 28.0,
       "objective": "Tukar situasi kepada jadual dan graf.",
       "narration": "Kita catat suhu setiap 10 minit. Pada 0 minit, suhu ialah 80 darjah. Pada 10 minit, 52 darjah. Pada 20 minit, 38 darjah. Pada 30 minit, 31 darjah. Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan.",
       "on_screen": [
@@ -156,32 +156,32 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 6.486,
+          "end_s": 4.54,
           "text": "Kita catat suhu setiap 10 minit."
         },
         {
-          "start_s": 6.486,
-          "end_s": 14.054,
+          "start_s": 4.54,
+          "end_s": 9.838,
           "text": "Pada 0 minit, suhu ialah 80 darjah."
         },
         {
-          "start_s": 14.054,
-          "end_s": 19.459,
+          "start_s": 9.838,
+          "end_s": 13.621,
           "text": "Pada 10 minit, 52 darjah."
         },
         {
-          "start_s": 19.459,
-          "end_s": 24.865,
+          "start_s": 13.621,
+          "end_s": 17.405,
           "text": "Pada 20 minit, 38 darjah."
         },
         {
-          "start_s": 24.865,
-          "end_s": 30.27,
+          "start_s": 17.405,
+          "end_s": 21.189,
           "text": "Pada 30 minit, 31 darjah."
         },
         {
-          "start_s": 30.27,
-          "end_s": 40.0,
+          "start_s": 21.189,
+          "end_s": 28.0,
           "text": "Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan."
         }
       ]
@@ -189,7 +189,7 @@
     {
       "id": "04-concept-visualisation",
       "title": "Visualisasi Konsep (Concept Visualisation)",
-      "duration_s": 45,
+      "duration_s": 31.0,
       "objective": "Fahami corak: beza suhu berkurang separuh setiap 10 minit.",
       "narration": "Ukur beza suhu kopi dengan suhu bilik. Pada mulanya bezanya ialah 56 darjah. Selepas 10 minit, beza tinggal separuh, iaitu 28 darjah. Selepas 20 minit, tinggal 14 darjah. Setiap 10 minit, beza didarab dengan satu per dua. Corak ini dipanggil pereputan eksponen (exponential decay).",
       "on_screen": [
@@ -221,32 +221,32 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 7.159,
+          "end_s": 4.932,
           "text": "Ukur beza suhu kopi dengan suhu bilik."
         },
         {
-          "start_s": 7.159,
-          "end_s": 13.295,
+          "start_s": 4.932,
+          "end_s": 9.159,
           "text": "Pada mulanya bezanya ialah 56 darjah."
         },
         {
-          "start_s": 13.295,
-          "end_s": 22.5,
+          "start_s": 9.159,
+          "end_s": 15.5,
           "text": "Selepas 10 minit, beza tinggal separuh, iaitu 28 darjah."
         },
         {
-          "start_s": 22.5,
-          "end_s": 28.636,
+          "start_s": 15.5,
+          "end_s": 19.727,
           "text": "Selepas 20 minit, tinggal 14 darjah."
         },
         {
-          "start_s": 28.636,
-          "end_s": 37.841,
+          "start_s": 19.727,
+          "end_s": 26.068,
           "text": "Setiap 10 minit, beza didarab dengan satu per dua."
         },
         {
-          "start_s": 37.841,
-          "end_s": 45.0,
+          "start_s": 26.068,
+          "end_s": 31.0,
           "text": "Corak ini dipanggil pereputan eksponen (exponential decay)."
         }
       ]
@@ -254,7 +254,7 @@
     {
       "id": "05-formula-breakdown",
       "title": "Kenali Formula (Formula Breakdown)",
-      "duration_s": 40,
+      "duration_s": 33.0,
       "objective": "Kenal pasti maksud dan unit setiap simbol dalam formula.",
       "narration": "Formula model ialah T(t) sama dengan 24 tambah 56 darab satu per dua, dipangkat t per 10. T(t) ialah suhu kopi pada masa t, dalam darjah Celsius. 24 ialah suhu bilik. 56 ialah beza suhu pada mulanya. Satu per dua ialah faktor separuh bagi setiap 10 minit. t ialah masa dalam minit.",
       "on_screen": [
@@ -284,37 +284,37 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 8.462,
+          "end_s": 6.981,
           "text": "Formula model ialah T(t) sama dengan 24 tambah 56 darab satu"
         },
         {
-          "start_s": 8.462,
-          "end_s": 13.077,
+          "start_s": 6.981,
+          "end_s": 10.789,
           "text": "per dua, dipangkat t per 10."
         },
         {
-          "start_s": 13.077,
-          "end_s": 20.769,
+          "start_s": 10.789,
+          "end_s": 17.134,
           "text": "T(t) ialah suhu kopi pada masa t, dalam darjah Celsius."
         },
         {
-          "start_s": 20.769,
-          "end_s": 23.846,
+          "start_s": 17.134,
+          "end_s": 19.673,
           "text": "24 ialah suhu bilik."
         },
         {
-          "start_s": 23.846,
-          "end_s": 28.462,
+          "start_s": 19.673,
+          "end_s": 23.481,
           "text": "56 ialah beza suhu pada mulanya."
         },
         {
-          "start_s": 28.462,
-          "end_s": 36.154,
+          "start_s": 23.481,
+          "end_s": 29.827,
           "text": "Satu per dua ialah faktor separuh bagi setiap 10 minit."
         },
         {
-          "start_s": 36.154,
-          "end_s": 40.0,
+          "start_s": 29.827,
+          "end_s": 33.0,
           "text": "t ialah masa dalam minit."
         }
       ]
@@ -322,7 +322,7 @@
     {
       "id": "06-worked-solution",
       "title": "Penyelesaian Langkah demi Langkah (Step-by-Step Solution)",
-      "duration_s": 80,
+      "duration_s": 46.5,
       "objective": "Selesaikan T(t) = 38 untuk mencari t menggunakan logaritma.",
       "narration": "Mula dengan formula, gantikan T dengan 38. Tolak 24: 14 sama dengan 56 darab satu per dua dipangkat t per 10. Bahagi dengan 56: satu per empat sama dengan satu per dua dipangkat t per 10. Kerana satu per empat ialah satu per dua kuasa dua, t per 10 ialah 2. Maka t ialah 20 minit. Dengan logaritma, t per 10 ialah ln satu per empat dibahagi ln satu per dua, iaitu 2. Semak: 24 tambah 56 darab satu per empat ialah 38.",
       "on_screen": [
@@ -357,57 +357,57 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 6.747,
+          "end_s": 3.922,
           "text": "Mula dengan formula, gantikan T dengan 38."
         },
         {
-          "start_s": 6.747,
-          "end_s": 17.349,
+          "start_s": 3.922,
+          "end_s": 10.084,
           "text": "Tolak 24: 14 sama dengan 56 darab satu per dua dipangkat"
         },
         {
-          "start_s": 17.349,
-          "end_s": 20.241,
+          "start_s": 10.084,
+          "end_s": 11.765,
           "text": "t per 10."
         },
         {
-          "start_s": 20.241,
-          "end_s": 30.843,
+          "start_s": 11.765,
+          "end_s": 17.927,
           "text": "Bahagi dengan 56: satu per empat sama dengan satu per dua"
         },
         {
-          "start_s": 30.843,
-          "end_s": 34.699,
+          "start_s": 17.927,
+          "end_s": 20.169,
           "text": "dipangkat t per 10."
         },
         {
-          "start_s": 34.699,
-          "end_s": 45.301,
+          "start_s": 20.169,
+          "end_s": 26.331,
           "text": "Kerana satu per empat ialah satu per dua kuasa dua, t"
         },
         {
-          "start_s": 45.301,
-          "end_s": 49.157,
+          "start_s": 26.331,
+          "end_s": 28.573,
           "text": "per 10 ialah 2."
         },
         {
-          "start_s": 49.157,
-          "end_s": 53.976,
+          "start_s": 28.573,
+          "end_s": 31.374,
           "text": "Maka t ialah 20 minit."
         },
         {
-          "start_s": 53.976,
-          "end_s": 64.578,
+          "start_s": 31.374,
+          "end_s": 37.536,
           "text": "Dengan logaritma, t per 10 ialah ln satu per empat dibahagi"
         },
         {
-          "start_s": 64.578,
-          "end_s": 70.361,
+          "start_s": 37.536,
+          "end_s": 40.897,
           "text": "ln satu per dua, iaitu 2."
         },
         {
-          "start_s": 70.361,
-          "end_s": 80.0,
+          "start_s": 40.897,
+          "end_s": 46.5,
           "text": "Semak: 24 tambah 56 darab satu per empat ialah 38."
         }
       ]
@@ -415,7 +415,7 @@
     {
       "id": "07-real-life-application",
       "title": "Kembali ke Kehidupan (Back to Everyday Life)",
-      "duration_s": 25,
+      "duration_s": 25.5,
       "objective": "Tafsir jawapan dan had model.",
       "narration": "Dalam model ini, kopi sampai 38 darjah Celsius selepas 20 minit. Pada 30 minit, suhu ialah 31 darjah. Ingat, ini model ideal dengan andaian tetap. Kadar penyejukan sebenar boleh berbeza, jadi jangan gunakan model ini sebagai panduan keselamatan minuman.",
       "on_screen": [
@@ -445,27 +445,27 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 7.051,
+          "end_s": 7.192,
           "text": "Dalam model ini, kopi sampai 38 darjah Celsius selepas 20 minit."
         },
         {
-          "start_s": 7.051,
-          "end_s": 11.538,
+          "start_s": 7.192,
+          "end_s": 11.769,
           "text": "Pada 30 minit, suhu ialah 31 darjah."
         },
         {
-          "start_s": 11.538,
-          "end_s": 16.026,
+          "start_s": 11.769,
+          "end_s": 16.347,
           "text": "Ingat, ini model ideal dengan andaian tetap."
         },
         {
-          "start_s": 16.026,
-          "end_s": 23.077,
+          "start_s": 16.347,
+          "end_s": 23.539,
           "text": "Kadar penyejukan sebenar boleh berbeza, jadi jangan gunakan model ini sebagai"
         },
         {
-          "start_s": 23.077,
-          "end_s": 25.0,
+          "start_s": 23.539,
+          "end_s": 25.5,
           "text": "panduan keselamatan minuman."
         }
       ]
@@ -473,7 +473,7 @@
     {
       "id": "08-knowledge-check",
       "title": "Semak Kefahaman (Knowledge Check)",
-      "duration_s": 30,
+      "duration_s": 28.0,
       "objective": "Uji kefahaman dengan menggunakan model untuk meramal suhu.",
       "narration": "Selepas 30 minit, berapakah suhu kopi dalam model ini? Fikir dahulu. Tiga tempoh 10 minit bermaksud beza tinggal satu per lapan: 56 darab satu per lapan ialah 7. Maka suhu ialah 24 tambah 7, iaitu 31 darjah Celsius. Pilihan B ialah jawapan yang betul.",
       "on_screen": [
@@ -504,32 +504,32 @@
       "cues": [
         {
           "start_s": 0.0,
-          "end_s": 6.136,
+          "end_s": 5.727,
           "text": "Selepas 30 minit, berapakah suhu kopi dalam model ini?"
         },
         {
-          "start_s": 6.136,
-          "end_s": 7.5,
+          "start_s": 5.727,
+          "end_s": 7.0,
           "text": "Fikir dahulu."
         },
         {
-          "start_s": 7.5,
-          "end_s": 15.0,
+          "start_s": 7.0,
+          "end_s": 14.0,
           "text": "Tiga tempoh 10 minit bermaksud beza tinggal satu per lapan: 56"
         },
         {
-          "start_s": 15.0,
-          "end_s": 19.091,
+          "start_s": 14.0,
+          "end_s": 17.818,
           "text": "darab satu per lapan ialah 7."
         },
         {
-          "start_s": 19.091,
-          "end_s": 25.909,
+          "start_s": 17.818,
+          "end_s": 24.182,
           "text": "Maka suhu ialah 24 tambah 7, iaitu 31 darjah Celsius."
         },
         {
-          "start_s": 25.909,
-          "end_s": 30.0,
+          "start_s": 24.182,
+          "end_s": 28.0,
           "text": "Pilihan B ialah jawapan yang betul."
         }
       ]
