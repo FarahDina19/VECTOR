@@ -1,7 +1,7 @@
 # Kenali Formula (Formula Breakdown)
 
 Duration: 40 s
-Status: planned
+Status: rendered
 
 Objective: Kenal pasti maksud dan unit setiap simbol dalam formula.
 
@@ -23,7 +23,10 @@ Math:
 - T(t): suhu pada masa t (°C); t: masa (min); 24: suhu bilik (°C); 56: beza awal 80 - 24 (°C); 1/2: faktor separuh setiap 10 min
 
 Timeline notes:
-- (belum ditetapkan)
+- 3-9 s: formula dibina sebutan demi sebutan (T(t), =, 24, +, 56, ×, (1/2), (t/10)).
+- 13 s: kad T(t); 17.5 s: kad 24; 22 s: kad 56; 27 s: kad (1/2)^(t/10); 32 s: kad t.
+- Setiap kad menyorot sebutan formula yang sepadan.
+- 36 s: teaser ke Seksyen 06.
 
 Cues:
 - 0.0-8.462 s: Formula model ialah T(t) sama dengan 24 tambah 56 darab satu
@@ -34,4 +37,4 @@ Cues:
 - 28.462-36.154 s: Satu per dua ialah faktor separuh bagi setiap 10 minit.
 - 36.154-40.0 s: t ialah masa dalam minit.
 
-Assets: belum ada
+Assets: output/section-05-formula-breakdown.mp4 (silent, 1920x1080, 30 fps, 40 s)

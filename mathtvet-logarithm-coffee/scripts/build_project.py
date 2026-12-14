@@ -54,7 +54,7 @@ S.append(dict(id='05-formula-breakdown', title='Kenali Formula (Formula Breakdow
  objective='Kenal pasti maksud dan unit setiap simbol dalam formula.',
  narration='Formula model ialah T(t) sama dengan 24 tambah 56 darab satu per dua, dipangkat t per 10. T(t) ialah suhu kopi pada masa t, dalam darjah Celsius. 24 ialah suhu bilik. 56 ialah beza suhu pada mulanya. Satu per dua ialah faktor separuh bagi setiap 10 minit. t ialah masa dalam minit.',
  on_screen=['T(t) = 24 + 56 × (1/2)^(t/10)', 'T: °C   |   t: minit', '1/2 dan t/10 tiada unit'],
- visuals=['Formula dibina sebutan demi sebutan dengan warna tetap', 'Setiap simbol disorot apabila dibacakan'], transition='Cut',
+ visuals=['Formula dibina sebutan demi sebutan dengan warna tetap', 'Setiap simbol disorot apabila dibacakan'], transition='Cut', assets=['output/section-05-formula-breakdown.mp4 (silent, 1920x1080, 30 fps, 40 s)'], status='rendered', notes=['3-9 s: formula dibina sebutan demi sebutan (T(t), =, 24, +, 56, ×, (1/2), (t/10)).', '13 s: kad T(t); 17.5 s: kad 24; 22 s: kad 56; 27 s: kad (1/2)^(t/10); 32 s: kad t.', 'Setiap kad menyorot sebutan formula yang sepadan.', '36 s: teaser ke Seksyen 06.'],
  math=['T(t) = 24 + 56 × (1/2)^(t/10), t ≥ 0', 'T(t): suhu pada masa t (°C); t: masa (min); 24: suhu bilik (°C); 56: beza awal 80 - 24 (°C); 1/2: faktor separuh setiap 10 min']))
 S.append(dict(id='06-worked-solution', title='Penyelesaian Langkah demi Langkah (Step-by-Step Solution)', duration_s=80,
  objective='Selesaikan T(t) = 38 untuk mencari t menggunakan logaritma.',

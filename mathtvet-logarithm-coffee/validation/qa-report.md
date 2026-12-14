@@ -39,3 +39,13 @@ File: output/section-04-concept-visualisation.mp4
 - Captions: burned-in BM, timed from project.json cues. Sidecar captions.srt is provisional.
 - Known limitations: no narration audio; reveal times (3, 11, 18.5, 26, 30, 36, 40 s) are fixed in the renderer, not aligned to speech. The 30-minute bar (7 °C) is not in the narration; it is kept for the pattern.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 05 (Formula Breakdown), review draft
+
+File: output/section-05-formula-breakdown.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 1200 frames, 40.000 s, silent.
+- Formula checked against math-check.md: T(t) = 24 + 56 × (1/2)^(t/10). Units: T in °C, t in minutes, 1/2 and t/10 dimensionless. Card "56" shows 80 − 24 = 56, consistent with the model.
+- Visual checks (frames at 29 s, 33 s, 38 s): exponent rendered as superscript; highlight boxes clear the formula; cards do not overlap; closing teaser sits above the caption band.
+- Captions: burned-in BM, timed from project.json cues. Sidecar captions.srt is provisional.
+- Known limitations: no narration audio; reveal and card times (3–9 s, 13, 17.5, 22, 27, 32, 36 s) are fixed in the renderer, not aligned to speech. The superscript uses a simple font layout, not typeset maths (no LaTeX/KaTeX available here).
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.
