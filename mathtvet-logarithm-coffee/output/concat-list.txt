@@ -1,0 +1,8 @@
+file 'section-01-real-life-hook.mp4'
+file 'section-02-problem-discovery.mp4'
+file 'section-03-math-bridge.mp4'
+file 'section-04-concept-visualisation.mp4'
+file 'section-05-formula-breakdown.mp4'
+file 'section-06-worked-solution.mp4'
+file 'section-07-real-life-application.mp4'
+file 'section-08-knowledge-check.mp4'

@@ -87,3 +87,13 @@ File: output/section-08-knowledge-check.mp4
 - Pedagogy: the options and question appear first, then the working, then the answer, matching the narration's pause-then-reveal design.
 - Known limitations: no narration audio; reveal times (6, 7.5, 14, 19, 26 s) are taken from narration word positions, not measured speech; the pause is a fixed design choice.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: assembled lesson (silent review cut)
+
+File: output/full-lesson-silent-1080p.mp4
+- Joined in order with ffmpeg concat (stream copy): sections 01–08.
+- H.264, yuv420p, 1920×1080, 30 fps. Duration 309.000 s, equal to the sum of the manifest section durations (24+25+40+45+40+80+25+30).
+- Section boundaries (s): 0, 24, 49, 89, 134, 174, 254, 279.
+- Contact sheet at 35 s intervals checked for every section.
+- Known limitations: silent; no narration; captions are burned in and provisional. Do not present as classroom-ready until narration and human review.
+- Status: silent review assembly.
