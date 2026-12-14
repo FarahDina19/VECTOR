@@ -66,7 +66,7 @@ S.append(dict(id='07-real-life-application', title='Kembali ke Kehidupan (Back t
  objective='Tafsir jawapan dan had model.',
  narration='Dalam model ini, kopi sampai 38 darjah Celsius selepas 20 minit. Pada 30 minit, suhu ialah 31 darjah. Ingat, ini model ideal dengan andaian tetap. Kadar penyejukan sebenar boleh berbeza, jadi jangan gunakan model ini sebagai panduan keselamatan minuman.',
  on_screen=['20 minit', 'Suhu sasaran: 38°C', 'Model ideal, bukan bacaan sebenar'],
- visuals=['Cawan kembali dengan pencahayaan hangat', 'Titik 20 minit disorot pada graf'], transition='Cut', math=['T(20) = 38; T(30) = 31']))
+ visuals=['Cawan kembali dengan pencahayaan hangat', 'Titik 20 minit disorot pada graf'], transition='Cut', math=['T(20) = 38; T(30) = 31'], assets=['output/section-07-real-life-application.mp4 (silent, 1920x1080, 30 fps, 25 s)'], status='rendered', notes=['0.5 s: "20 minit" dan "Suhu sasaran: 38°C".', '2-13 s: lengkung model dilukis.', '8 s: titik 20 minit (38 °C) disorot.', '13 s: titik 30 minit (31 °C).', '16 s: kad "Model ideal, bukan bacaan sebenar" dan "Bukan panduan keselamatan minuman".']))
 S.append(dict(id='08-knowledge-check', title='Semak Kefahaman (Knowledge Check)', duration_s=30,
  objective='Uji kefahaman dengan menggunakan model untuk meramal suhu.',
  narration='Selepas 30 minit, berapakah suhu kopi dalam model ini? Fikir dahulu. Tiga tempoh 10 minit bermaksud beza tinggal satu per lapan: 56 darab satu per lapan ialah 7. Maka suhu ialah 24 tambah 7, iaitu 31 darjah Celsius. Pilihan B ialah jawapan yang betul.',

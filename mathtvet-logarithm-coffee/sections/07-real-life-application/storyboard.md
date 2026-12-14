@@ -1,7 +1,7 @@
 # Kembali ke Kehidupan (Back to Everyday Life)
 
 Duration: 25 s
-Status: planned
+Status: rendered
 
 Objective: Tafsir jawapan dan had model.
 
@@ -22,7 +22,11 @@ Math:
 - T(20) = 38; T(30) = 31
 
 Timeline notes:
-- (belum ditetapkan)
+- 0.5 s: "20 minit" dan "Suhu sasaran: 38°C".
+- 2-13 s: lengkung model dilukis.
+- 8 s: titik 20 minit (38 °C) disorot.
+- 13 s: titik 30 minit (31 °C).
+- 16 s: kad "Model ideal, bukan bacaan sebenar" dan "Bukan panduan keselamatan minuman".
 
 Cues:
 - 0.0-7.051 s: Dalam model ini, kopi sampai 38 darjah Celsius selepas 20 minit.
@@ -31,4 +35,4 @@ Cues:
 - 16.026-23.077 s: Kadar penyejukan sebenar boleh berbeza, jadi jangan gunakan model ini sebagai
 - 23.077-25.0 s: panduan keselamatan minuman.
 
-Assets: belum ada
+Assets: output/section-07-real-life-application.mp4 (silent, 1920x1080, 30 fps, 25 s)

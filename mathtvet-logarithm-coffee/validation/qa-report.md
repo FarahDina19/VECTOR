@@ -67,3 +67,13 @@ File: output/section-06-worked-solution.mp4
 - Fixed in this pass: a bug where every row dimmed after the final check line appeared.
 - Known limitations: no narration audio; the maths is shown as plain text, not typeset (no LaTeX/KaTeX here); "⇒", "²" and "✓" rely on DejaVu glyphs.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 07 (Back to Everyday Life), review draft
+
+File: output/section-07-real-life-application.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 750 frames, 25.000 s, silent.
+- Values checked against math-check.md: T(20) = 38 °C (the 20-minute point is highlighted), T(30) = 31 °C. Dashed 38 °C line matches the curve.
+- Caveat card says the model is ideal and is not a drinking-safety guide, as the narration does.
+- Visual checks (frames at 20 s and 22 s, plus the final frame): the 20-minute label is moved off the curve with a leader line; long captions wrap onto two lines instead of being cut at the frame edge.
+- Known limitations: no narration audio; event times (0.5, 2–13, 8, 13, 16 s) are fixed in the renderer, not aligned to speech.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.

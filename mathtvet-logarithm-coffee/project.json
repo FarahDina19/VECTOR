@@ -431,6 +431,17 @@
       "math": [
         "T(20) = 38; T(30) = 31"
       ],
+      "assets": [
+        "output/section-07-real-life-application.mp4 (silent, 1920x1080, 30 fps, 25 s)"
+      ],
+      "status": "rendered",
+      "notes": [
+        "0.5 s: \"20 minit\" dan \"Suhu sasaran: 38°C\".",
+        "2-13 s: lengkung model dilukis.",
+        "8 s: titik 20 minit (38 °C) disorot.",
+        "13 s: titik 30 minit (31 °C).",
+        "16 s: kad \"Model ideal, bukan bacaan sebenar\" dan \"Bukan panduan keselamatan minuman\"."
+      ],
       "cues": [
         {
           "start_s": 0.0,
@@ -457,10 +468,7 @@
           "end_s": 25.0,
           "text": "panduan keselamatan minuman."
         }
-      ],
-      "notes": [],
-      "assets": [],
-      "status": "planned"
+      ]
     },
     {
       "id": "08-knowledge-check",
