@@ -43,7 +43,7 @@ S.append(dict(id='03-math-bridge', title='Dari Kehidupan ke Matematik (Everyday 
  objective='Tukar situasi kepada jadual dan graf.',
  narration='Kita catat suhu setiap 10 minit. Pada 0 minit, suhu ialah 80 darjah. Pada 10 minit, 52 darjah. Pada 20 minit, 38 darjah. Pada 30 minit, 31 darjah. Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan.',
  on_screen=['Jadual: masa dan suhu', 'Graf: suhu melawan masa'],
- visuals=['Jadual animasi', 'Titik-titik diplot satu demi satu di atas graf'], transition='Slide graf ke ruang kanan',
+ visuals=['Jadual animasi', 'Titik-titik diplot satu demi satu di atas graf'], transition='Slide graf ke ruang kanan', assets=['output/section-03-math-bridge.mp4 (silent, 1920x1080, 30 fps, 40 s)'], status='rendered', notes=['0-4 s: jadual dan paksi graf.', '4 s: bacaan 0 minit (80 °C) muncul; lengkung bermula.', '9, 14, 19 s: bacaan 10, 20, 30 minit muncul satu demi satu.', '30 s: garis bilik 24 °C, anotasi "Turun cepat dahulu" dan "Kemudian semakin perlahan".'],
  math=['Titik model: (0, 80), (10, 52), (20, 38), (30, 31)', 'Semakan beza suhu dari 24: 56, 28, 14, 7']))
 S.append(dict(id='04-concept-visualisation', title='Visualisasi Konsep (Concept Visualisation)', duration_s=45,
  objective='Fahami corak: beza suhu berkurang separuh setiap 10 minit.',

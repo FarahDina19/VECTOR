@@ -139,6 +139,16 @@
         "Titik-titik diplot satu demi satu di atas graf"
       ],
       "transition": "Slide graf ke ruang kanan",
+      "assets": [
+        "output/section-03-math-bridge.mp4 (silent, 1920x1080, 30 fps, 40 s)"
+      ],
+      "status": "rendered",
+      "notes": [
+        "0-4 s: jadual dan paksi graf.",
+        "4 s: bacaan 0 minit (80 °C) muncul; lengkung bermula.",
+        "9, 14, 19 s: bacaan 10, 20, 30 minit muncul satu demi satu.",
+        "30 s: garis bilik 24 °C, anotasi \"Turun cepat dahulu\" dan \"Kemudian semakin perlahan\"."
+      ],
       "math": [
         "Titik model: (0, 80), (10, 52), (20, 38), (30, 31)",
         "Semakan beza suhu dari 24: 56, 28, 14, 7"
@@ -174,10 +184,7 @@
           "end_s": 40.0,
           "text": "Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan."
         }
-      ],
-      "notes": [],
-      "assets": [],
-      "status": "planned"
+      ]
     },
     {
       "id": "04-concept-visualisation",

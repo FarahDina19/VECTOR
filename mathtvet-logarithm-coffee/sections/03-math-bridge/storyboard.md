@@ -1,7 +1,7 @@
 # Dari Kehidupan ke Matematik (Everyday Life to Mathematics)
 
 Duration: 40 s
-Status: planned
+Status: rendered
 
 Objective: Tukar situasi kepada jadual dan graf.
 
@@ -22,7 +22,10 @@ Math:
 - Semakan beza suhu dari 24: 56, 28, 14, 7
 
 Timeline notes:
-- (belum ditetapkan)
+- 0-4 s: jadual dan paksi graf.
+- 4 s: bacaan 0 minit (80 °C) muncul; lengkung bermula.
+- 9, 14, 19 s: bacaan 10, 20, 30 minit muncul satu demi satu.
+- 30 s: garis bilik 24 °C, anotasi "Turun cepat dahulu" dan "Kemudian semakin perlahan".
 
 Cues:
 - 0.0-6.486 s: Kita catat suhu setiap 10 minit.
@@ -32,4 +35,4 @@ Cues:
 - 24.865-30.27 s: Pada 30 minit, 31 darjah.
 - 30.27-40.0 s: Graf menurun dengan cepat pada mulanya, kemudian semakin perlahan.
 
-Assets: belum ada
+Assets: output/section-03-math-bridge.mp4 (silent, 1920x1080, 30 fps, 40 s)

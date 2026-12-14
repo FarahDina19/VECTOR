@@ -20,3 +20,12 @@ File: output/section-02-problem-discovery.mp4
 - Captions: burned-in BM in bottom band, timed from project.json cues. Sidecar captions.srt is provisional (no voice track).
 - Known limitations: no narration audio (no TTS installed); event timings (2, 7.5, 12, 20 s) are fixed, not aligned to speech.
 - Status: rendered (silent review draft), not verified for classroom use until narration and human review.
+
+# QA report: Section 03 (Everyday Life to Mathematics), review draft
+
+File: output/section-03-math-bridge.mp4
+- H.264 (libx264), yuv420p, 1920×1080, 30 fps, 1200 frames, 40.000 s, silent.
+- Data checked against math-check.md: table and points are (0, 80), (10, 52), (20, 38), (30, 31). The plotted curve is 24 + 56·(1/2)^(t/10), which passes through each point.
+- Visual checks (contact sheet and frame at 36 s): axis labels, point labels, annotations and the 24 °C reference line do not overlap; captions match cues.
+- Known limitations: no narration audio; reveal times (4, 9, 14, 19, 30 s) are fixed in the renderer, not aligned to speech.
+- Status: rendered (silent review draft), not verified for classroom use until narration and human review.
