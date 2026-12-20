@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:07,000
+Pernah buat kopi, tetapi terpaksa tunggu kerana terlalu panas?
+
+2
+00:00:07,000 --> 00:00:14,000
+Selepas beberapa minit, kopi semakin sejuk.
+
+3
+00:00:14,000 --> 00:00:23,600
+Adakah kita boleh anggarkan masa menunggu?

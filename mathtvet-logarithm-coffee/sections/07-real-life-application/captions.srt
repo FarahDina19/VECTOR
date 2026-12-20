@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:07,051
+Dalam model ini, kopi sampai 38 darjah Celsius selepas 20 minit.
+
+2
+00:00:07,051 --> 00:00:11,538
+Pada 30 minit, suhu ialah 31 darjah.
+
+3
+00:00:11,538 --> 00:00:16,026
+Ingat, ini model ideal dengan andaian tetap.
+
+4
+00:00:16,026 --> 00:00:23,077
+Kadar penyejukan sebenar boleh berbeza, jadi jangan gunakan model ini sebagai
+
+5
+00:00:23,077 --> 00:00:25,000
+panduan keselamatan minuman.

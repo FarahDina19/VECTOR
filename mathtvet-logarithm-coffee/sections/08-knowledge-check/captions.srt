@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:06,136
+Selepas 30 minit, berapakah suhu kopi dalam model ini?
+
+2
+00:00:06,136 --> 00:00:07,500
+Fikir dahulu.
+
+3
+00:00:07,500 --> 00:00:15,000
+Tiga tempoh 10 minit bermaksud beza tinggal satu per lapan: 56
+
+4
+00:00:15,000 --> 00:00:19,091
+darab satu per lapan ialah 7.
+
+5
+00:00:19,091 --> 00:00:25,909
+Maka suhu ialah 24 tambah 7, iaitu 31 darjah Celsius.
+
+6
+00:00:25,909 --> 00:00:30,000
+Pilihan B ialah jawapan yang betul.

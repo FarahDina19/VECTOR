@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,747
+Mula dengan formula, gantikan T dengan 38.
+
+2
+00:00:06,747 --> 00:00:17,349
+Tolak 24: 14 sama dengan 56 darab satu per dua dipangkat
+
+3
+00:00:17,349 --> 00:00:20,241
+t per 10.
+
+4
+00:00:20,241 --> 00:00:30,843
+Bahagi dengan 56: satu per empat sama dengan satu per dua
+
+5
+00:00:30,843 --> 00:00:34,699
+dipangkat t per 10.
+
+6
+00:00:34,699 --> 00:00:45,301
+Kerana satu per empat ialah satu per dua kuasa dua, t
+
+7
+00:00:45,301 --> 00:00:49,157
+per 10 ialah 2.
+
+8
+00:00:49,157 --> 00:00:53,976
+Maka t ialah 20 minit.
+
+9
+00:00:53,976 --> 00:01:04,578
+Dengan logaritma, t per 10 ialah ln satu per empat dibahagi
+
+10
+00:01:04,578 --> 00:01:10,361
+ln satu per dua, iaitu 2.
+
+11
+00:01:10,361 --> 00:01:20,000
+Semak: 24 tambah 56 darab satu per empat ialah 38.
