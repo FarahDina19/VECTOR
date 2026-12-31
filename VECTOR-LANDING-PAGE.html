@@ -55,8 +55,8 @@
         .grid3 .card { margin-bottom: 0; }
         .grid3 .ico { font-size: 28px; margin-bottom: 6px; }
         .vis { padding: 14px 18px; }
-        .formula .fline { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--tan); align-items: baseline; }
-        .formula .fline:last-child { border-bottom: none; }
+        .formula .fline, .formula-sheet .fline { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--tan); align-items: baseline; }
+        .formula .fline:last-child, .formula-sheet .fline:last-child { border-bottom: none; }
         .fexpr { font-weight: 600; color: var(--dark); }
         .fsym { color: var(--muted); font-size: 13.5px; }
         .cw { border-top: 1px dotted var(--tan); padding: 8px 0; }
@@ -198,7 +198,7 @@
             .scoreboard .score { grid-template-columns: repeat(2, 1fr); }
             .step { grid-template-columns: 1fr; }
             .step .note { grid-column: 1; }
-            .formula .fline { grid-template-columns: 1fr; }
+            .formula .fline, .formula-sheet .fline { grid-template-columns: 1fr; }
         }
         @media print { .nav, .btns, .hint { display: none !important; } .tab { display: block !important; } }
     </style>
