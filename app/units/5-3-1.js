@@ -22,7 +22,7 @@
           x0: -1, x1: 7, y0: -1, y1: 5, cell: 30, alt: 'a=(4,1), b=(2,3), a+b=(6,4)',
           vecs: [
             { a: [0, 0], b: [4, 1], c: 'b', lab: 'a', lo: [-4, -10] },
-            { a: [4, 1], b: [6, 4], c: 'r', lab: 'b', lo: [6, -8] },
+            { a: [4, 1], b: [6, 4], c: 'r', lab: 'b', lo: [14, 0] },
             { a: [0, 0], b: [6, 4], c: 'g', lab: 'a + b', lo: [-16, -10] }
           ]
         },
@@ -90,8 +90,8 @@
         tag: 'Situasi harian · peta',
         stem: 'Zul bergerak 3 km ke timur, kemudian 4 km ke utara. Cari sesaran Zul dari titik mula.',
         diag: {
-          x0: -1, x1: 4, y0: -1, y1: 5, cell: 40, alt: '3 km timur dan 4 km utara',
-          vecs: [{ a: [0, 0], b: [3, 0], c: 'b', lab: '3 km timur', lo: [-6, -10] }, { a: [3, 0], b: [3, 4], c: 'r', lab: '4 km utara', lo: [6, -6] }, { a: [0, 0], b: [3, 4], c: 'g', lab: 'sesaran', lo: [-30, -4] }]
+          x0: -1, x1: 6, y0: -1, y1: 5, cell: 40, alt: '3 km timur dan 4 km utara',
+          vecs: [{ a: [0, 0], b: [3, 0], c: 'b', lab: '3 km timur', lo: [-40, -10] }, { a: [3, 0], b: [3, 4], c: 'r', lab: '4 km utara', lo: [10, -6] }, { a: [0, 0], b: [3, 4], c: 'g', lab: 'sesaran', lo: [-38, -4] }]
         },
         rows: [
           ['Diberi', 'a = (3, 0), b = (0, 4)'],

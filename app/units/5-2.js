@@ -21,7 +21,7 @@
         title: 'Vektor OP dari asalan',
         diag: {
           x0: -3, x1: 5, y0: -2, y1: 6, cell: 30, alt: 'Vektor OP = (3, 4) dari O',
-          vecs: [{ a: [0, 0], b: [3, 4], c: 'r', lab: 'OP', lo: [6, -10] }],
+          vecs: [{ a: [0, 0], b: [3, 4], c: 'r', lab: 'OP', lo: [12, 10] }],
           lines: [{ pts: [[3, 0], [3, 4]], dash: true, c: 'k' }, { pts: [[0, 4], [3, 4]], dash: true, c: 'k' }],
           texts: [{ p: [3.1, -0.4], t: 'x = 3' }, { p: [-0.9, 4.2], t: 'y = 4' }]
         },
@@ -180,7 +180,7 @@
             stem: 'G ialah (−5, 3). Cari |OG| dalam 2 titik perpuluhan.',
             diag: {
               x0: -6, x1: 1, y0: -1, y1: 4, cell: 30, alt: 'G(−5, 3)',
-              vecs: [{ a: [0, 0], b: [-5, 3], c: 'b', lab: 'OG', lo: [-30, -8] }]
+              vecs: [{ a: [0, 0], b: [-5, 3], c: 'b', lab: 'OG', lo: [-8, 14] }]
             },
             hint: '|OG| = √((−5)² + 3²).',
             inputs: [{ label: '|OG| ≈', kind: 'num', ans: 5.83, unit: 'unit' }],

@@ -22,8 +22,8 @@
           x0: -1, x1: 7, y0: -1, y1: 5, cell: 30, alt: 'O, A, B: AB = OB − OA',
           vecs: [
             { a: [0, 0], b: [2, 1], c: 'b', lab: 'OA', lo: [-10, -6] },
-            { a: [0, 0], b: [6, 4], c: 'k', lab: 'OB', lo: [6, -8] },
-            { a: [2, 1], b: [6, 4], c: 'r', lab: 'AB', lo: [-4, -10] }
+            { a: [0, 0], b: [6, 4], c: 'k', lab: 'OB', lo: [12, 10] },
+            { a: [2, 1], b: [6, 4], c: 'r', lab: 'AB', lo: [10, 14] }
           ]
         },
         text: 'Dari O: OA lalu AB sampai B. Jadi OB = OA + AB, dan AB = OB − OA.'
@@ -75,7 +75,7 @@
         stem: 'OA = (2, 1) dan OB = (6, 4). Cari AB dan |AB|.',
         diag: {
           x0: -1, x1: 7, y0: -1, y1: 5, cell: 30, alt: 'A(2,1) ke B(6,4)',
-          vecs: [{ a: [2, 1], b: [6, 4], c: 'r', lab: 'AB', lo: [-6, -10] }],
+          vecs: [{ a: [2, 1], b: [6, 4], c: 'r', lab: 'AB', lo: [10, 14] }],
           texts: [{ p: [2.1, 1.4], t: 'A' }, { p: [6.1, 4.4], t: 'B' }]
         },
         steps: [
@@ -92,7 +92,7 @@
         stem: 'Rumah A(2, 7) dan kedai B(6, 1). Vektor dari rumah ke kedai ialah AB. Cari AB dan jarak.',
         diag: {
           x0: -1, x1: 7, y0: -1, y1: 8, cell: 26, alt: 'A(2,7) ke B(6,1)',
-          vecs: [{ a: [2, 7], b: [6, 1], c: 'd', lab: 'AB', lo: [-6, -10] }],
+          vecs: [{ a: [2, 7], b: [6, 1], c: 'd', lab: 'AB', lo: [-14, 8] }],
           texts: [{ p: [2.1, 7.4], t: 'A' }, { p: [6.1, 1.4], t: 'B' }]
         },
         rows: [

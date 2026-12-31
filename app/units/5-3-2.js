@@ -23,7 +23,7 @@
           vecs: [
             { a: [0, 0], b: [3, 0], c: 'b', lab: 'a', lo: [-2, -10] },
             { a: [0, 0], b: [1, 2], c: 'r', lab: 'b', lo: [-14, -4] },
-            { a: [0, 0], b: [4, 2], c: 'g', lab: 'a + b', lo: [6, -8] }
+            { a: [0, 0], b: [4, 2], c: 'g', lab: 'a + b', lo: [6, 12] }
           ],
           lines: [{ pts: [[3, 0], [4, 2]], dash: true, c: 'k' }, { pts: [[1, 2], [4, 2]], dash: true, c: 'k' }]
         },
@@ -91,7 +91,7 @@
         stem: 'Bot bergerak 9 unit ke utara. Arus sungai menolak bot 12 unit ke timur. Cari kelajuan sebenar bot.',
         diag: {
           x0: -1, x1: 13, y0: -1, y1: 10, cell: 22, alt: 'bot 9 utara, arus 12 timur',
-          vecs: [{ a: [0, 0], b: [0, 9], c: 'b', lab: 'bot', lo: [-16, -2] }, { a: [0, 0], b: [12, 0], c: 'r', lab: 'arus', lo: [6, -8] }, { a: [0, 0], b: [12, 9], c: 'g', lab: 'sebenar', lo: [6, -10] }]
+          vecs: [{ a: [0, 0], b: [0, 9], c: 'b', lab: 'bot', lo: [-16, -2] }, { a: [0, 0], b: [12, 0], c: 'r', lab: 'arus', lo: [6, -8] }, { a: [0, 0], b: [12, 9], c: 'g', lab: 'sebenar', lo: [14, 10] }]
         },
         rows: [
           ['Diberi', 'bot (0, 9), arus (12, 0)'],
