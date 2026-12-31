@@ -4,8 +4,8 @@
   var route = {
     x0: -1, x1: 4, y0: -1, y1: 5, cell: 40, alt: 'Laluan rumah ke kedai',
     lines: [{ pts: [[0, 0], [0, 4], [3, 4]], c: 'r', lab: '400 m utara' }],
-    vecs: [{ a: [0, 0], b: [3, 4], dash: true, c: 'g', lab: '500 m (garis lurus)', lo: [10, -4] }],
-    texts: [{ p: [1.3, 4.3], t: '300 m timur' }],
+    vecs: [{ a: [0, 0], b: [3, 4], dash: true, c: 'g', lab: '500 m (garis lurus)', lo: [14, 16] }],
+    texts: [{ p: [0.2, 4.4], t: '300 m timur' }],
     pts: [{ p: [0, 0], t: 'RUMAH' }, { p: [3, 4], t: 'KEDAI' }]
   };
 
