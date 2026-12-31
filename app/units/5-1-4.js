@@ -151,7 +151,8 @@
           {
             n: 'Q3', title: 'Arah',
             stem: 'Berbanding a, apakah arah −4a?',
-            inputs: [{ label: 'Arah', kind: 'sel', opts: ['Sama', 'Bertentangan', 'Tiada arah'], ans: 1 }],
+            inputs: [{ label: 'Arah', kind: 'sel', opts: ['Sama', 'Bertentangan', 'Tiada arah'], ans: 1,
+              mis: [{ ans: 0, hint: 'Tanda −4 negatif (k < 0), jadi arah terbalik, bukan sama. Pilih “Bertentangan”.' }] }],
             sol: ['k = −4 &lt; 0, jadi arah terbalik (bertentangan).']
           },
           {
@@ -173,7 +174,8 @@
             },
             inputs: [
               { label: 'PQ =', kind: 'txt', ans: ['3a'] },
-              { label: 'RS =', kind: 'txt', ans: ['-2a'] }
+              { label: 'RS =', kind: 'txt', ans: ['-2a'],
+                mis: [{ ans: '2a', hint: 'RS ialah 2 unit ke kiri, jadi arah terbalik dari a: tulis −2a, bukan 2a.' }] }
             ],
             sol: ['PQ = 3 kali a, arah sama: 3a.', 'RS = 2 kali a, arah terbalik: −2a.']
           }
@@ -266,7 +268,8 @@
             n: 'Q12', title: 'Kerja ke belakang',
             stem: '|a| = 4, |ka| = 10, dan ka berarah bertentangan dengan a. Cari k.',
             hint: 'Guna |ka| = |k| × |a|. Arah bertentangan bermakna k negatif.',
-            inputs: [{ label: 'k =', kind: 'num', ans: -2.5 }],
+            inputs: [{ label: 'k =', kind: 'num', ans: -2.5,
+              mis: [{ ans: 2.5, hint: 'Nilai |k| = 2.5 betul, tetapi arah bertentangan bermakna k negatif: k = −2.5.' }] }],
             sol: ['|k| × 4 = 10, jadi |k| = 2.5.', 'Arah bertentangan bermakna k &lt; 0, jadi k = −2.5 = −5/2.']
           },
           {

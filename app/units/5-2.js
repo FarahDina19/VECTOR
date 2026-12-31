@@ -150,7 +150,8 @@
           {
             n: 'Q4', title: 'Magnitud mudah',
             stem: 'Cari |(0, −3)|, panjang vektor dari O ke (0, −3).',
-            inputs: [{ label: '|(0, −3)| =', kind: 'num', ans: 3, unit: 'unit' }],
+            inputs: [{ label: '|(0, −3)| =', kind: 'num', ans: 3, unit: 'unit',
+              mis: [{ ans: -3, hint: 'Magnitud tidak pernah negatif. Panjang vektor (0, −3) ialah 3 unit.' }] }],
             sol: ['Vektor menegak sahaja. Panjang = 3 unit.']
           },
           {
@@ -170,7 +171,8 @@
             stem: 'A(3, 2), B(−4, 3), C(−2, −4). Tulis OA, OB dan OC dalam bentuk i, j.',
             inputs: [
               { label: 'OA =', kind: 'txt', ans: ['3i+2j', '3i + 2j'] },
-              { label: 'OB =', kind: 'txt', ans: ['-4i+3j', '-4i + 3j'] },
+              { label: 'OB =', kind: 'txt', ans: ['-4i+3j', '-4i + 3j'],
+                mis: [{ ans: '4i+3j', hint: 'x = −4 ialah 4 ke kiri. Tanda negatif wajib: −4i, bukan 4i.' }] },
               { label: 'OC =', kind: 'txt', ans: ['-2i-4j', '-2i - 4j'] }
             ],
             sol: ['OA = 3i + 2j.', 'OB = −4i + 3j.', 'OC = −2i − 4j.']
@@ -202,7 +204,8 @@
           {
             n: 'Q9', title: 'Darab dengan skalar',
             stem: 'Kira 4(3i − 2j). Tulis jawapan dalam bentuk i, j.',
-            inputs: [{ label: '=', kind: 'txt', ans: ['12i-8j', '12i - 8j'] }],
+            inputs: [{ label: '=', kind: 'txt', ans: ['12i-8j', '12i - 8j'],
+              mis: [{ ans: '12i+8j', hint: '4 × (−2j) = −8j. Tanda negatif kekal apabila didarab dengan 4.' }] }],
             sol: ['4 × 3i = 12i, 4 × (−2j) = −8j. Jadi 12i − 8j.']
           },
           {

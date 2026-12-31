@@ -142,7 +142,8 @@
           {
             n: 'Q3', title: 'Tulis −b',
             stem: 'b ialah 3 ke kanan dan 2 ke bawah. Tulis −b sebagai lajur.',
-            inputs: [{ label: '−b =', kind: 'txt', ans: ['(-3,2)', '-3,2'] }],
+            inputs: [{ label: '−b =', kind: 'txt', ans: ['(-3,2)', '-3,2'],
+              mis: [{ ans: '3,-2', hint: 'Tulis −b bermaksud tukar KEDUA-DUA tanda: b = (3, −2), jadi −b = (−3, 2).' }] }],
             sol: ['−b mengubah arah: 3 ke kiri dan 2 ke atas, jadi (−3, 2).']
           },
           {

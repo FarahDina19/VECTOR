@@ -130,12 +130,13 @@
   function qHTML(q, prefix) {
     var id = nextId(prefix || 'q');
     QDEFS[id] = q;
-    var h = '<article class="q" data-q="' + id + '">';
+    var h = '<article class="q" data-q="' + id + '"' + (q.qid ? ' data-qid="' + q.qid + '"' : '') + '>';
     h += '<header class="q-head">' + (q.n ? '<span class="qno">' + q.n + '</span>' : '') + '<span class="qtitle">' + (q.title || '') + '</span></header>';
     if (q.stem) h += '<div class="q-stem">' + q.stem + '</div>';
     if (q.diag) h += diagram(q.diag);
     if (q.open) {
-      h += '<textarea class="open" rows="3" placeholder="Tulis jawapan anda di sini, atau di atas kertas."></textarea>';
+      h += '<label class="open-lab"><span class="sr-only">Jawapan anda untuk ' + (q.n || 'soalan ini') + '</span>';
+      h += '<textarea class="open" rows="3" aria-label="Jawapan anda untuk ' + (q.n || 'soalan ini') + '" placeholder="Tulis jawapan anda di sini, atau di atas kertas."></textarea></label>';
       h += '<div class="btns"><button class="btn" data-act="model">Lihat jawapan sampel</button></div>';
       h += '<div class="model hide">' + q.model + '</div>';
     } else {
@@ -163,20 +164,72 @@
     return h + '</article>';
   }
 
+  // Jadual spesifikasi: setiap soalan (ID data-qid) dipetakan kepada objektif unit dan tahap Bloom.
+  function blueprintHTML() {
+    var lv = { t1: 'Ingat / faham', t2: 'Guna (berbantu)', t3: 'Guna (sendiri)', t4: 'Analisis / justifikasi' };
+    var h = '<h3 class="sec-title">Jadual spesifikasi (blueprint)</h3>';
+    h += '<p class="cap">ID soalan sepadan dengan atribut data-qid. Objektif ialah matlamat unit dalam data.</p>';
+    h += '<div class="card" style="overflow-x:auto"><table class="mini"><tr><th>Unit</th><th>Objektif (matlamat)</th><th>Tahap</th><th>Aras Bloom</th><th>ID soalan</th></tr>';
+    UNITS.forEach(function (u) {
+      ['t1', 't2', 't3', 't4'].forEach(function (k) {
+        var st = u.stages && u.stages[k];
+        if (!st || !st.qs) return;
+        var ids = st.qs.map(function (q) { return u.code + '-' + q.n; }).join(', ');
+        h += '<tr><td>' + u.code + '</td><td>' + u.goal + '</td><td>' + k.toUpperCase() + '</td><td>' + lv[k] + '</td><td>' + ids + '</td></tr>';
+      });
+      if (u.quick) h += '<tr><td>' + u.code + '</td><td>' + u.goal + '</td><td>Semakan Pantas</td><td>Ingat / faham / jelaskan</td><td>' + u.code + '-SP1, ' + u.code + '-SP2, ' + u.code + '-SP3</td></tr>';
+    });
+    if (REVIEW && REVIEW.groups) {
+      REVIEW.groups.forEach(function (g) {
+        g.qs.forEach(function (q) {
+          var unit = (REVIEW.unitOf || {})[q.n] || '—';
+          var uObj = UNITS.filter(function (u) { return u.code === unit; })[0];
+          h += '<tr><td>' + unit + '</td><td>' + (uObj ? uObj.goal : 'Ulang kaji campuran') + '</td><td>Ulang Kaji</td><td>Campuran</td><td>UK-' + q.n + '</td></tr>';
+        });
+      });
+    }
+    h += '</table></div>';
+    return h;
+  }
+
+  // Ralat biasa: jika jawapan pelajar sepadan dengan inp.mis, papar petunjuk khusus.
+  function misHint(inp, raw) {
+    if (!inp.mis) return null;
+    for (var i = 0; i < inp.mis.length; i++) {
+      var m = inp.mis[i], hit = false;
+      if (inp.kind === 'sel') hit = raw !== '' && Number(raw) === m.ans;
+      else if (inp.kind === 'num') hit = Math.abs(parseNum(raw) - m.ans) <= 1e-9;
+      else hit = norm(raw) !== '' && norm(raw) === norm(m.ans);
+      if (hit) return m.hint;
+    }
+    return null;
+  }
+
   function checkCard(card) {
     var q = QDEFS[card.getAttribute('data-q')];
-    var all = true;
+    var all = true, hints = [];
     $all('[data-k]', card).forEach(function (el) {
-      var good = checkOne(q.inputs[Number(el.getAttribute('data-k'))], el.value);
+      var inp = q.inputs[Number(el.getAttribute('data-k'))];
+      var good = checkOne(inp, el.value);
       el.classList.toggle('ok', good);
       el.classList.toggle('bad', !good);
-      if (!good) all = false;
+      if (!good) {
+        all = false;
+        var hint = misHint(inp, el.value);
+        if (hint) hints.push(hint);
+      }
     });
     var fb = $('.fb', card);
     fb.className = 'fb show ' + (all ? 'good' : 'bad');
     fb.textContent = all
       ? '✓ Betul! Teruskan ke soalan seterusnya.'
       : '✗ Belum tepat. Semak langkah anda, guna Petunjuk, atau lihat penyelesaian.';
+    hints.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'mis-hint';
+      d.textContent = '⚠ ' + t;
+      fb.appendChild(d);
+    });
     score(card.getAttribute('data-q'), all);
   }
 
@@ -250,7 +303,7 @@
     if (!st || !st.qs || !st.qs.length) return '';
     var h = '<section class="stage"><header class="stage-head"><span class="tag dark">' + meta.name + '</span><b>' + meta.sub + '</b><i>' + meta.en + '</i></header>';
     h += '<p class="skill"><b>Kemahiran:</b> ' + st.skill + ' · <b>Perlu bantuan?</b> ' + st.help + '</p>';
-    h += '<div class="qgrid">' + st.qs.map(function (q) { return qHTML(q, u.code.replace(/\./g, '') + meta.key); }).join('') + '</div></section>';
+    h += '<div class="qgrid">' + st.qs.map(function (q) { return qHTML(Object.assign({}, q, { qid: u.code + '-' + q.n }), u.code.replace(/\./g, '') + meta.key); }).join('') + '</div></section>';
     return h;
   }
 
@@ -259,7 +312,7 @@
     if (!qk) return '';
     var h = '<section class="quick"><header class="stage-head"><span class="tag">SEMAKAN PANTAS</span><b>Quick Check ' + u.code + '</b><i>tutup nota · cuba sendiri</i></header>';
     h += '<div class="qgrid three">' + qk.qs.map(function (q, k) {
-      return qHTML(Object.assign({}, q, { n: 'SP' + (k + 1) }), u.code.replace(/\./g, '') + 'sp');
+      return qHTML(Object.assign({}, q, { n: 'SP' + (k + 1), qid: u.code + '-SP' + (k + 1) }), u.code.replace(/\./g, '') + 'sp');
     }).join('') + '</div>';
     h += '<div class="self card"><div class="conf"><b>Saya:</b>';
     ['Boleh buat sendiri', 'Perlu sedikit bantuan', 'Perlu bimbingan'].forEach(function (t, k) {
@@ -347,7 +400,7 @@
     h += '<div class="goal"><b>◎ Arahan</b> ' + REVIEW.intro + '</div>';
     REVIEW.groups.forEach(function (g) {
       h += '<section class="stage"><header class="stage-head"><span class="tag dark">' + g.name + '</span><b>' + g.title + '</b></header>';
-      h += '<div class="qgrid">' + g.qs.map(function (q) { return qHTML(q, 'uk'); }).join('') + '</div></section>';
+      h += '<div class="qgrid">' + g.qs.map(function (q) { return qHTML(Object.assign({}, q, { qid: 'UK-' + q.n }), 'uk'); }).join('') + '</div></section>';
     });
     h += '<section class="card self"><h4>Perangkap yang saya sudah boleh elak</h4><div class="checks">';
     REVIEW.checklist.forEach(function (t, k) {
@@ -399,6 +452,7 @@
       h += '<div class="mn-row"><span class="pill dark">Jawapan</span> ' + u.mind.steps + '</div></div>';
     });
     h += '</div>';
+    h += blueprintHTML();
     h += '<h3 class="sec-title">Helaian formula</h3><div class="formula-sheet">';
     FORMULA_SHEET.forEach(function (grp) {
       h += '<div class="card"><h4>' + grp[0] + '</h4>';

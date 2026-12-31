@@ -88,6 +88,8 @@ window.VECTOR_REVIEW = {
       ]
     }
   ],
+  // Pemetaan S1–S8 kepada unit (untuk jadual spesifikasi)
+  unitOf: { S1: '5.1.1', S2: '5.1.2', S3: '5.1.3', S4: '5.1.4', S5: '5.2', S6: '5.3.2', S7: '5.3.3', S8: '5.3.1' },
   checklist: [
     'Ada arah? Jika ada, gunakan vektor, bukan skalar.',
     'Atas x, bawah y: lajur (x, y) mesti ikut urutan ini.',

@@ -151,7 +151,8 @@
           {
             n: 'Q4', title: 'Isi tempat kosong',
             stem: 'AB = OB + ? . Isi dengan vektor yang sesuai.',
-            inputs: [{ label: '? =', kind: 'txt', ans: ['-OA', '−OA'] }],
+            inputs: [{ label: '? =', kind: 'txt', ans: ['-OA', '−OA'],
+              mis: [{ ans: 'OA', hint: 'OB − OA = OB + (−OA). Tanda negatif pada OA wajib ada.' }] }],
             sol: ['OB − OA = OB + (−OA). Jadi ? = −OA.']
           },
           {
@@ -170,7 +171,8 @@
             n: 'Q6', title: 'Tolak lajur',
             stem: 'OB = (6, 4) dan OA = (2, 1). Cari AB.',
             hint: 'AB = OB − OA.',
-            inputs: [{ label: 'AB = (', kind: 'txt', ans: ['4,3', '4, 3'] }],
+            inputs: [{ label: 'AB = (', kind: 'txt', ans: ['4,3', '4, 3'],
+              mis: [{ ans: '-4,-3', hint: 'Susunan terbalik. AB = OB − OA (titik akhir tolak titik mula), bukan OA − OB.' }] }],
             sol: ['(6 − 2, 4 − 1) = (4, 3).']
           },
           {
