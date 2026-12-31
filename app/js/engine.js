@@ -361,8 +361,8 @@
   // ---------- rujukan: peta minda, formula, nota guru, jawapan ----------
   var FORMULA_SHEET = [
     ['5.1 Menulis vektor', [
-      ['AB (tatatanda), AB, a', 'dari A (mula) ke B (akhir)'],
-      ['|AB| = √(x² + y²)', 'magnitud; contoh: 3 → , 4 ↑ ⇒ √(9 + 16) = 5'],
+      ['AB  atau  a (tatatanda vektor)', 'AB: dari A (mula) ke B (akhir); a: huruf kecil tebal'],
+      ['|AB| = √(x² + y²)', 'magnitud; contoh: 3 → dan 4 ↑ ⇒ √(9 + 16) = 5'],
       ['Skalar: saiz sahaja', 'jarak, laju, jisim, masa, suhu'],
       ['Vektor: saiz + arah', 'sesaran, halaju, daya, berat']
     ]],
