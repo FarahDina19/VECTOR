@@ -3,1831 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="VECTOR Interactive Learning Platform - Learn vectors through interactive visualizations and step-by-step problem solving">
+    <meta name="description" content="VECTOR · Unit 5 (DUM10092) · Buku kerja interaktif: nota, komik, contoh dan latihan 4 tahap mengikut Buku Kerja Unit 5">
     <title>VECTOR - Learning Platform | IKM Lumut</title>
-    
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary-brown: #5a4a42;
-            --primary-gold: #c4a574;
-            --accent-cream: #f5f1ed;
-            --accent-dark-brown: #3d2817;
-            --accent-light-tan: #e8dcc8;
-            --text-dark: #2c2420;
-            --text-muted: #6b6159;
-            --white: #ffffff;
-            --success-gold: #d4af37;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
-            background: var(--accent-cream);
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding: 0;
-        }
-
-        /* ===== HEADER & NAVIGATION ===== */
-        .header {
-            background: var(--white);
-            padding: 40px 60px;
-            margin-bottom: 0;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            border-bottom: 1px solid var(--accent-light-tan);
-        }
-
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--primary-brown);
-            border-radius: 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-gold);
-            font-size: 32px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        .logo-text h1 {
-            font-size: 32px;
-            font-weight: 300;
-            letter-spacing: 3px;
-            color: var(--primary-brown);
-            text-transform: uppercase;
-        }
-
-        .logo-text p {
-            font-size: 11px;
-            color: var(--text-muted);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-top: 5px;
-        }
-
-        .institution-badge {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
-            background: var(--accent-light-tan);
-            border: 1px solid var(--primary-gold);
-            border-radius: 0;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--primary-brown);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .institution-badge::before {
-            content: "▪";
-            font-size: 14px;
-            color: var(--primary-gold);
-        }
-
-        /* ===== TAB NAVIGATION ===== */
-        .tab-container {
-            background: var(--white);
-            border-radius: 0;
-            overflow: hidden;
-            box-shadow: none;
-            margin-bottom: 0;
-        }
-
-        .tab-navigation {
-            display: flex;
-            flex-wrap: wrap;
-            background: var(--white);
-            border-bottom: 2px solid var(--accent-light-tan);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 0 60px;
-        }
-
-        .tab-button {
-            flex: 0 1 auto;
-            min-width: 140px;
-            padding: 24px 20px;
-            border: none;
-            background: transparent;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: all 0.3s ease;
-            border-bottom: 2px solid transparent;
-            position: relative;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .tab-button:hover {
-            background: transparent;
-            color: var(--primary-brown);
-        }
-
-        .tab-button.active {
-            background: transparent;
-            color: var(--primary-brown);
-            border-bottom-color: var(--primary-gold);
-        }
-
-        .tab-button.active::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--primary-gold);
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: scaleX(0);
-                transform-origin: left;
-            }
-            to {
-                transform: scaleX(1);
-            }
-        }
-
-        .tab-icon {
-            font-size: 18px;
-        }
-
-        /* ===== CONTENT SECTIONS ===== */
-        .tab-content {
-            padding: 50px 40px;
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .content-header {
-            margin-bottom: 40px;
-        }
-
-        .content-header h2 {
-            font-size: 42px;
-            font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            color: var(--primary-brown);
-            text-transform: uppercase;
-        }
-
-        .content-header p {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.8;
-            letter-spacing: 0.5px;
-        }
-
-        /* ===== CARD GRID ===== */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
-        }
-
-        .card {
-            background: var(--white);
-            border: 1px solid var(--accent-light-tan);
-            border-radius: 0;
-            padding: 40px;
-            transition: all 0.4s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(196, 165, 116, 0.05), transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary-gold);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .card-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-            opacity: 0.9;
-        }
-
-        .card-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--primary-brown);
-            letter-spacing: 0.5px;
-        }
-
-        .card-description {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        .card-meta {
-            display: flex;
-            gap: 12px;
-            font-size: 11px;
-            color: var(--primary-gold);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .card-meta span {
-            background: var(--accent-light-tan);
-            padding: 6px 12px;
-            border-radius: 0;
-            border-left: 2px solid var(--primary-gold);
-        }
-
-        /* ===== LEARNING PATH ===== */
-        .learning-path {
-            background: var(--accent-light-tan);
-            border-left: 3px solid var(--primary-gold);
-            padding: 40px;
-            border-radius: 0;
-            margin-bottom: 50px;
-        }
-
-        .learning-path h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: var(--primary-brown);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .learning-path ol {
-            margin-left: 25px;
-        }
-
-        .learning-path li {
-            margin-bottom: 14px;
-            color: var(--text-dark);
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        /* ===== CTA BUTTON ===== */
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 40px;
-            background: var(--primary-brown);
-            color: var(--primary-gold);
-            border: 2px solid var(--primary-brown);
-            border-radius: 0;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            box-shadow: none;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .cta-button:hover {
-            background: transparent;
-            color: var(--primary-brown);
-            border-color: var(--primary-brown);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-        }
-
-        .cta-button:active {
-            transform: translateY(0);
-        }
-
-        .cta-button::after {
-            content: '→';
-            font-size: 16px;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 20px;
-                padding: 30px 20px;
-            }
-
-            .logo-section {
-                width: 100%;
-            }
-
-            .tab-navigation {
-                padding: 0 20px;
-            }
-
-            .tab-button {
-                flex: 1;
-                min-width: 110px;
-                padding: 18px 10px;
-                font-size: 11px;
-            }
-
-            .tab-icon {
-                font-size: 16px;
-            }
-
-            .tab-content {
-                padding: 40px 20px;
-            }
-
-            .content-header h2 {
-                font-size: 28px;
-                letter-spacing: 1px;
-            }
-
-            .card-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .cta-button {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        /* ===== FEATURE SHOWCASE ===== */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-
-        .feature-box {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 0;
-            border-left: 3px solid var(--primary-gold);
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .feature-box-icon {
-            font-size: 36px;
-            margin-bottom: 15px;
-            opacity: 0.85;
-        }
-
-        .feature-box-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary-brown);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .feature-box-text {
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* ===== DIFFICULTY BADGES ===== */
-        .difficulty-badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 0;
-            font-size: 10px;
-            font-weight: 600;
-            margin-right: 10px;
-            margin-top: 15px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-left: 2px solid;
-        }
-
-        .difficulty-easy {
-            background: rgba(196, 165, 116, 0.08);
-            color: #6b5d42;
-            border-left-color: #8b7355;
-        }
-
-        .difficulty-medium {
-            background: rgba(196, 165, 116, 0.12);
-            color: #5a4a42;
-            border-left-color: var(--primary-gold);
-        }
-
-        .difficulty-hard {
-            background: rgba(61, 40, 23, 0.08);
-            color: #3d2817;
-            border-left-color: var(--primary-brown);
-        }
-
-        /* ===== INTERACTIVE EXERCISE STYLES ===== */
-        .exercise-container {
-            background: var(--white);
-            border: 1px solid var(--accent-light-tan);
-            padding: 30px;
-            border-radius: 4px;
-            margin: 20px 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .exercise-header {
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid var(--accent-light-tan);
-        }
-
-        .exercise-header h3 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--primary-brown);
-            margin-bottom: 8px;
-        }
-
-        .exercise-question {
-            font-size: 16px;
-            color: var(--text-dark);
-            line-height: 1.8;
-            margin-bottom: 20px;
-            background: rgba(196, 165, 116, 0.05);
-            padding: 15px;
-            border-left: 3px solid var(--primary-gold);
-        }
-
-        .input-group {
-            margin: 15px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .input-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .input-field {
-            padding: 12px 15px;
-            border: 2px solid var(--accent-light-tan);
-            border-radius: 4px;
-            font-size: 14px;
-            font-family: 'Courier New', monospace;
-            transition: all 0.3s ease;
-            background: var(--white);
-            color: var(--text-dark);
-        }
-
-        .input-field:focus {
-            outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 8px rgba(196, 165, 116, 0.2);
-        }
-
-        .input-field.correct {
-            border-color: #4caf50;
-            background: rgba(76, 175, 80, 0.05);
-        }
-
-        .input-field.incorrect {
-            border-color: #e74c3c;
-            background: rgba(231, 76, 60, 0.05);
-        }
-
-        .button-group {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .btn-primary {
-            background: var(--primary-brown);
-            color: var(--primary-gold);
-            border: 2px solid var(--primary-brown);
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--primary-brown);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary-brown);
-            border: 2px solid var(--primary-gold);
-        }
-
-        .btn-secondary:hover {
-            background: var(--accent-light-tan);
-        }
-
-        .feedback-message {
-            padding: 15px;
-            border-radius: 4px;
-            margin-top: 15px;
-            font-size: 14px;
-            font-weight: 500;
-            display: none;
-            animation: slideDown 0.3s ease;
-        }
-
-        .feedback-message.show {
-            display: block;
-        }
-
-        .feedback-correct {
-            background: rgba(76, 175, 80, 0.1);
-            color: #2e7d32;
-            border-left: 4px solid #4caf50;
-        }
-
-        .feedback-incorrect {
-            background: rgba(231, 76, 60, 0.1);
-            color: #c62828;
-            border-left: 4px solid #e74c3c;
-        }
-
-        .solution-block {
-            background: var(--accent-light-tan);
-            border-left: 4px solid var(--primary-gold);
-            padding: 20px;
-            margin-top: 20px;
-            border-radius: 4px;
-            display: none;
-            animation: slideDown 0.3s ease;
-        }
-
-        .solution-block.show {
-            display: block;
-        }
-
-        .solution-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--primary-brown);
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .solution-step {
-            margin: 12px 0;
-            padding: 12px;
-            background: var(--white);
-            border-left: 2px solid var(--primary-gold);
-            font-size: 13px;
-            line-height: 1.8;
-            color: var(--text-dark);
-        }
-
-        .solution-step strong {
-            color: var(--primary-brown);
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .score-board {
-            background: var(--primary-brown);
-            color: var(--primary-gold);
-            padding: 20px;
-            border-radius: 4px;
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .score-item {
-            flex: 1;
-        }
-
-        .score-number {
-            font-size: 32px;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .score-label {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.8;
-        }
-
-        .canvas-container {
-            background: var(--white);
-            border: 1px solid var(--accent-light-tan);
-            padding: 20px;
-            border-radius: 4px;
-            margin: 20px 0;
-            text-align: center;
-        }
-
-        canvas {
-            border: 1px solid var(--accent-light-tan);
-            margin: 10px 0;
-            max-width: 100%;
-            background: var(--accent-cream);
-        }
+            --brown: #5a4a42; --gold: #c4a574; --cream: #f5f1ed; --dark: #3d2817;
+            --tan: #e8dcc8; --text: #2c2420; --muted: #6b6159; --white: #ffffff;
+            --ok: #2f7d4f; --bad: #b83232; --blue: #2563a8;
+        }
+        body { font-family: 'Segoe UI', 'Helvetica Neue', sans-serif; background: var(--cream); color: var(--text); line-height: 1.55; font-size: 15px; }
+        h2 { font-size: 24px; color: var(--dark); }
+        h3.sec-title { margin: 30px 0 12px; font-size: 18px; color: var(--dark); border-bottom: 1px solid var(--tan); padding-bottom: 6px; }
+        h4 { font-size: 15px; color: var(--dark); margin-bottom: 6px; }
+        p, li { font-size: 14.5px; }
+        ul, ol { padding-left: 20px; }
+        small { font-weight: normal; color: var(--muted); }
+
+        /* kepala */
+        .site-head { background: var(--white); padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--tan); }
+        .site-head .brand { display: flex; align-items: center; gap: 12px; }
+        .site-head .logo { width: 44px; height: 44px; background: var(--dark); color: var(--gold); border-radius: 10px; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+        .site-head h1 { font-size: 22px; color: var(--dark); letter-spacing: 1px; }
+        .site-head p { font-size: 13px; color: var(--muted); }
+        .badge { font-size: 12px; color: var(--muted); border: 1px solid var(--tan); padding: 6px 12px; border-radius: 20px; }
+
+        /* navigasi tab */
+        .nav { background: var(--white); padding: 10px 40px; border-bottom: 1px solid var(--tan); position: sticky; top: 0; z-index: 10; }
+        #tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tabbtn { border: 1px solid var(--tan); background: var(--cream); color: var(--brown); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-family: inherit; }
+        .tabbtn:hover { border-color: var(--gold); }
+        .tabbtn.on { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+        main { max-width: 1040px; margin: 0 auto; padding: 28px 24px 60px; }
+        .tab { display: none; }
+        .tab.on { display: block; }
+
+        /* kepala halaman subtopik */
+        .uhead { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--dark); padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .uhead .code { border: 1.5px solid var(--dark); border-radius: 8px; padding: 6px 12px; font-weight: 700; color: var(--dark); font-size: 15px; }
+        .uhead h2 { font-size: 22px; }
+        .uhead .en { font-size: 13px; color: var(--muted); }
+        .uhead .tag { margin-left: auto; font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+        .goal { background: var(--white); border-left: 4px solid var(--dark); padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 14.5px; }
+
+        .card { background: var(--white); border: 1px solid var(--tan); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+        .card.dashed { border-style: dashed; }
+        .card.warn { border: 2px double var(--dark); }
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+        .grid3 .card { margin-bottom: 0; }
+        .grid3 .ico { font-size: 28px; margin-bottom: 6px; }
+        .vis { padding: 14px 18px; }
+        .formula .fline, .formula-sheet .fline { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--tan); align-items: baseline; }
+        .formula .fline:last-child, .formula-sheet .fline:last-child { border-bottom: none; }
+        .fexpr { font-weight: 600; color: var(--dark); }
+        .fsym { color: var(--muted); font-size: 13.5px; }
+        .cw { border-top: 1px dotted var(--tan); padding: 8px 0; }
+        .cw:first-of-type { border-top: none; }
+        .xx { text-decoration: line-through; color: var(--bad); font-size: 14px; }
+        .okk { color: var(--ok); font-size: 14px; font-weight: 600; }
+        .recap { background: var(--white); border: 1px solid var(--tan); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; }
+        .recap ol { columns: 2; }
+
+        /* rajah */
+        .diagwrap { text-align: center; margin: 8px 0 12px; }
+        .diag { max-width: 100%; height: auto; background: #fbf8f4; border-radius: 6px; }
+        .diag .gl { stroke: #e8dcc8; stroke-width: 1; }
+        .diag .ax { stroke: var(--brown); stroke-width: 1.6; }
+        .diag .ln { fill: none; stroke-width: 2.4; }
+        .diag .ln.dash, .diag .vec.dash { stroke-dasharray: 6 4; }
+        .diag .vec { stroke-width: 2.6; }
+        .diag .pt { fill: var(--dark); }
+        .diag .pl, .diag .vl, .diag .tx { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: var(--dark); }
+        .diag .tk { font: 11px Arial, sans-serif; fill: var(--muted); text-anchor: middle; }
+        .cap { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+        figure { margin-bottom: 10px; }
+        figcaption { font-size: 13.5px; margin-bottom: 4px; color: var(--dark); }
+        .vtext { font-size: 13.5px; color: var(--muted); }
+
+        /* pil dan label */
+        .pill { display: inline-block; border: 1.2px solid var(--dark); border-radius: 999px; padding: 1px 10px; font-size: 12.5px; font-weight: 600; color: var(--dark); background: var(--white); white-space: nowrap; margin-right: 4px; }
+        .pill.dark { background: var(--dark); color: var(--cream); }
+        .tag { display: inline-block; border: 1px solid var(--dark); padding: 2px 9px; border-radius: 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; color: var(--dark); }
+        .tag.dark { background: var(--dark); color: var(--cream); }
+        .sec-head-row { margin: 24px 0 8px; }
+
+        /* contoh */
+        .ex { border: 1.5px solid var(--dark); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; background: var(--white); }
+        .ex-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; font-size: 15px; }
+        .ex-stem { margin-bottom: 8px; }
+        .rows .row { display: flex; gap: 10px; align-items: center; padding: 3px 0; font-size: 14.5px; }
+        .steps { margin: 10px 0; }
+        .step { display: grid; grid-template-columns: 96px 1fr; gap: 4px 12px; align-items: baseline; padding: 5px 0; border-bottom: 1px dotted var(--tan); }
+        .step .expr { font-weight: 600; }
+        .step .note { grid-column: 2; font-size: 12.5px; color: var(--muted); font-style: italic; }
+        .answer { margin-top: 10px; padding: 8px 12px; background: #f3efe9; border-radius: 6px; font-size: 15px; }
+        .check { margin-top: 8px; font-size: 14px; }
+        .reason { margin-top: 8px; font-size: 13.5px; border-top: 1px dashed var(--tan); padding-top: 8px; }
+        .ex .q { box-shadow: none; }
+
+        /* komik */
+        .comic { border: 2px solid var(--dark); border-radius: 12px; padding: 16px; margin-bottom: 18px; background: var(--white); }
+        .sec-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .panel { border: 1.2px solid var(--dark); border-radius: 6px; padding: 8px; min-height: 180px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+        .panel .scene { font-style: italic; color: var(--muted); }
+        .bubble { background: var(--cream); border: 1px solid var(--dark); border-radius: 10px; padding: 5px 7px; }
+        .pnote { margin-top: auto; border-top: 1px dotted var(--dark); padding-top: 5px; font-size: 12px; }
+        .takeaway { margin-top: 12px; font-size: 14px; }
+
+        /* peringkat latihan */
+        .stage { margin: 26px 0 10px; }
+        .stage-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1.5px solid var(--dark); padding-bottom: 6px; margin-bottom: 8px; }
+        .stage-head b { font-size: 16px; color: var(--dark); }
+        .stage-head i { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+        .skill { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+        .qgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .qgrid.three { grid-template-columns: 1fr 1fr 1fr; }
+        .q { border: 1.2px solid var(--dark); border-radius: 8px; padding: 12px 14px; background: var(--white); }
+        .q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .qno { border: 1.2px solid var(--dark); border-radius: 5px; padding: 0 7px; font-weight: 700; font-size: 13px; color: var(--dark); }
+        .qtitle { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+        .q-stem { font-size: 14.5px; margin-bottom: 8px; }
+        .q .diagwrap { margin: 4px 0 8px; }
+        .inputs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+        .inp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; }
+        .inp-lab { min-width: 120px; color: var(--dark); }
+        .inp input, .inp select { width: 150px; padding: 6px 8px; border: 1.2px solid var(--brown); border-radius: 6px; font: inherit; background: var(--white); }
+        .inp input:focus, .inp select:focus { outline: 2px solid var(--gold); }
+        .inp input.ok, .inp select.ok { border-color: var(--ok); background: #eef8f1; }
+        .inp input.bad, .inp select.bad { border-color: var(--bad); background: #fbeeee; }
+        .unit { font-size: 13px; color: var(--muted); }
+        textarea.open { width: 100%; padding: 8px; border: 1.2px solid var(--brown); border-radius: 6px; font: inherit; margin-bottom: 8px; }
+        .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+        .btn { border: 1.2px solid var(--brown); background: var(--white); color: var(--dark); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; }
+        .btn:hover { background: var(--cream); }
+        .btn.primary { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+        .fb { font-size: 13.5px; min-height: 0; }
+        .fb.show { padding: 6px 10px; border-radius: 6px; margin-top: 4px; }
+        .fb.good { background: #eef8f1; color: var(--ok); }
+        .fb.bad { background: #fbeeee; color: var(--bad); }
+        .hint, .model { background: #f7f2ea; border-left: 3px solid var(--gold); padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-size: 13.5px; }
+        .sol { background: #f3efe9; border-radius: 6px; padding: 10px 14px; margin-top: 8px; font-size: 14px; }
+        .sol ol { padding-left: 18px; }
+        .sol li { margin-bottom: 4px; }
+        .hide { display: none !important; }
+
+        /* semakan pantas */
+        .quick { margin-top: 28px; border-top: 2px solid var(--dark); padding-top: 14px; }
+        .self { margin-top: 14px; }
+        .conf { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; margin-bottom: 8px; }
+        .line { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 6px 0; flex-wrap: wrap; }
+        .line input { flex: 1; min-width: 200px; border: none; border-bottom: 1px solid var(--brown); padding: 4px; font: inherit; background: transparent; }
+        .done { display: block; margin-top: 10px; font-size: 14px; }
+        .masih { margin-top: 10px; font-size: 13px; color: var(--muted); }
+        .checks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 16px; font-size: 14px; }
+        .checks label { display: flex; gap: 6px; align-items: flex-start; }
+
+        /* muka depan */
+        .stagelist { font-size: 14px; line-height: 2; }
+        .scoreboard .score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; }
+        .scoreboard b { display: block; font-size: 24px; color: var(--dark); }
+        .scoreboard span { font-size: 12px; color: var(--muted); }
+        .tool { border: 1px solid var(--tan); border-radius: 10px; padding: 14px; margin-top: 10px; background: var(--cream); }
+        .toolrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+        .toolrow input { width: 80px; padding: 5px; border: 1px solid var(--brown); border-radius: 5px; font: inherit; }
+        #ccv { background: #fbf8f4; border-radius: 6px; max-width: 100%; }
+        .tool-out { font-size: 14px; margin-top: 8px; }
+
+        /* ulang kaji dan rujukan */
+        .mind { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .mind-centre { grid-column: 1 / -1; text-align: center; border: 2px solid var(--dark); border-radius: 50%; width: 150px; height: 150px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; }
+        .mind-centre b { font-size: 18px; color: var(--dark); }
+        .mind-centre span { font-size: 12.5px; color: var(--muted); }
+        .mind-node { border: 1.2px solid var(--dark); border-radius: 8px; padding: 10px; background: var(--white); font-size: 13px; }
+        .mn-head { font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+        .mn-f { background: var(--cream); border: 1px solid var(--tan); padding: 4px 8px; border-radius: 5px; margin-bottom: 6px; font-weight: 600; }
+        .mn-row { margin-top: 4px; }
+        .formula-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .keylist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .key li { font-size: 13.5px; margin-bottom: 4px; }
+
+        footer { text-align: center; padding: 30px 20px; background: var(--brown); color: var(--cream); font-size: 12.5px; }
+        footer p + p { color: var(--tan); letter-spacing: 1px; margin-top: 6px; text-transform: uppercase; }
+        /* Fokus papan kekunci: garis lebih gelap (lebih 3:1 pada krim) */
+        :focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+        .inp input:focus, .inp select:focus, textarea.open:focus { outline: 3px solid var(--dark); outline-offset: 1px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .open-lab { display: block; }
+        .mis-hint { margin-top: 6px; padding: 6px 8px; border-left: 3px solid var(--bad); background: #fff7ef; color: var(--text); font-size: 13.5px; }
+
+        @media (max-width: 820px) {
+            .nav, .site-head { padding-left: 16px; padding-right: 16px; }
+            .grid2, .grid3, .qgrid, .qgrid.three, .formula-sheet, .keylist { grid-template-columns: 1fr; }
+            .panels { grid-template-columns: 1fr 1fr; }
+            .mind { grid-template-columns: 1fr; }
+            .recap ol { columns: 1; }
+            .checks { grid-template-columns: 1fr; }
+            .scoreboard .score { grid-template-columns: repeat(2, 1fr); }
+            .step { grid-template-columns: 1fr; }
+            .step .note { grid-column: 1; }
+            .formula .fline, .formula-sheet .fline { grid-template-columns: 1fr; }
+        }
+        @media print { .nav, .btns, .hint { display: none !important; } .tab { display: block !important; } }
     </style>
 </head>
 <body>
-    <!-- ===== HEADER ===== -->
-    <div class="header">
-        <div class="logo-section">
-            <div class="logo-icon">→</div>
-            <div class="logo-text">
+    <header class="site-head">
+        <div class="brand">
+            <div class="logo">→</div>
+            <div>
                 <h1>VECTOR</h1>
-                <p>Interactive Learning Platform</p>
+                <p>Buku Kerja Interaktif · Unit 5 · DUM10092</p>
             </div>
         </div>
-        <div class="institution-badge">
-            IKM Lumut • DUM10092
-        </div>
-    </div>
-
-    <!-- ===== TAB NAVIGATION ===== -->
-    <div class="tab-container">
-        <div class="tab-navigation">
-            <button class="tab-button active" data-tab="intro">
-                <span class="tab-icon">🏠</span>
-                <span>Intro</span>
-            </button>
-            <button class="tab-button" data-tab="concept1">
-                <span class="tab-icon">📘</span>
-                <span>Scalar & Vector</span>
-            </button>
-            <button class="tab-button" data-tab="concept2">
-                <span class="tab-icon">📗</span>
-                <span>Component Form</span>
-            </button>
-            <button class="tab-button" data-tab="concept3">
-                <span class="tab-icon">📕</span>
-                <span>Addition</span>
-            </button>
-            <button class="tab-button" data-tab="practice">
-                <span class="tab-icon">🎮</span>
-                <span>Practice</span>
-            </button>
-            <button class="tab-button" data-tab="resources">
-                <span class="tab-icon">💡</span>
-                <span>Resources</span>
-            </button>
-        </div>
-
-        <!-- ===== TAB 1: INTRO ===== -->
-        <div class="tab-content active" id="intro">
-            <div class="content-header">
-                <h2>Kenapa Pelajari Vektor?</h2>
-                <p>Temui bagaimana vektor digunakan dalam dunia nyata melalui cerita yang menarik</p>
-            </div>
-
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-icon">✈️</div>
-                    <div class="card-title">Pesawat Terbang</div>
-                    <div class="card-description">
-                        Pilot perlu tahu arah sebenar pesawat ketika ada angin. Vektor membantu mengira laluan yang tepat.
-                    </div>
-                    <div class="card-meta">
-                        <span>Kecepatan</span>
-                        <span>Arah</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">🏗️</div>
-                    <div class="card-title">Pembinaan Bangunan</div>
-                    <div class="card-description">
-                        Dua kabel menarik hook dengan daya berbeza. Jurutera harus kira daya paduan untuk keselamatan struktur.
-                    </div>
-                    <div class="card-meta">
-                        <span>Daya</span>
-                        <span>Keseimbangan</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">🎮</div>
-                    <div class="card-title">Permainan Video</div>
-                    <div class="card-description">
-                        Pergerakan karakter, peluru, dan objek semua menggunakan vektor untuk arah dan kecepatan.
-                    </div>
-                    <div class="card-meta">
-                        <span>Grafik</span>
-                        <span>Animasi</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="learning-path">
-                <h3>🎯 Laluan Pembelajaran Anda:</h3>
-                <ol>
-                    <li><strong>Mulai dengan asas:</strong> Pelajari perbezaan antara skalar dan vektor</li>
-                    <li><strong>Visualisasi:</strong> Lihat vektor dalam satah Cartes dengan gambar interaktif</li>
-                    <li><strong>Latihan:</strong> Praktik mengubah, menambah, dan tolak vektor</li>
-                    <li><strong>Soal selesai:</strong> Gunakan pengetahuan untuk masalah dunia nyata</li>
-                    <li><strong>Kuasai:</strong> Selesaikan latihan mencabar dengan penuh yakin</li>
-                </ol>
-            </div>
-
-            <button class="cta-button" onclick="switchTab('concept1')">Mula Belajar</button>
-        </div>
-
-        <!-- ===== TAB 2: SCALAR VS VECTOR ===== -->
-        <div class="tab-content" id="concept1">
-            <div class="content-header">
-                <h2>Skalar vs Vektor (5.1)</h2>
-                <p>Ketahui perbezaan asas yang memisahkan skalar dari vektor</p>
-            </div>
-
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-icon">🔢</div>
-                    <div class="card-title">Skalar (Scalar)</div>
-                    <div class="card-description">
-                        Kuantiti yang hanya mempunyai <strong>magnitud (saiz)</strong> sahaja. Tiada arah.
-                    </div>
-                    <div class="card-meta">
-                        <span>Contoh: 25°C</span>
-                        <span>50 km/j</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">➡️</div>
-                    <div class="card-title">Vektor (Vector)</div>
-                    <div class="card-description">
-                        Kuantiti yang mempunyai <strong>magnitud DAN arah</strong>. Kedua-dua penting.
-                    </div>
-                    <div class="card-meta">
-                        <span>Contoh: 50 km/j Utara</span>
-                        <span>500 N ke bawah</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-box">
-                    <div class="feature-box-icon">📊</div>
-                    <div class="feature-box-title">Magnitud</div>
-                    <div class="feature-box-text">Skalar: Ya saja | Vektor: Ya + Arah</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">🧭</div>
-                    <div class="feature-box-title">Arah</div>
-                    <div class="feature-box-text">Skalar: Tidak | Vektor: Penting</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">➕</div>
-                    <div class="feature-box-title">Penambahan</div>
-                    <div class="feature-box-text">Skalar: 3+2=5 | Vektor: Mesti guna gambar</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">🔤</div>
-                    <div class="feature-box-title">Notasi</div>
-                    <div class="feature-box-text">Skalar: 5 m/s | Vektor: 5i+3j m/s</div>
-                </div>
-            </div>
-
-            <div class="card" style="margin-top: 30px;">
-                <div class="card-icon">🎯</div>
-                <div class="card-title">Jenis-jenis Vektor</div>
-                <div class="card-description">
-                    <strong>Vektor Null:</strong> Tiada panjang, tiada arah (0)<br>
-                    <strong>Vektor Unit:</strong> Panjang = 1 unit (i, j)<br>
-                    <strong>Vektor Selari:</strong> Arah sama, panjang mungkin berbeza<br>
-                    <strong>Vektor Sama:</strong> Arah sama DAN panjang sama<br>
-                    <strong>Vektor Negatif:</strong> Arah bertentangan
-                </div>
-                <div class="difficulty-badge difficulty-easy">Mudah - Asas</div>
-            </div>
-
-            <button class="cta-button" onclick="switchTab('concept2')">Seterusnya: Bentuk Komponen</button>
-        </div>
-
-        <!-- ===== TAB 3: COMPONENT FORM ===== -->
-        <div class="tab-content" id="concept2">
-            <div class="content-header">
-                <h2>Vektor dalam Satah Cartes (5.2)</h2>
-                <p>Pelajari cara mengungkapkan vektor dalam bentuk komponen i, j</p>
-            </div>
-
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-icon">📐</div>
-                    <div class="card-title">Bentuk Komponen (i, j)</div>
-                    <div class="card-description">
-                        Vektor = xi + yj<br>
-                        <strong>i:</strong> Unit vektor arah x (Timur)<br>
-                        <strong>j:</strong> Unit vektor arah y (Utara)
-                    </div>
-                    <div class="card-meta">
-                        <span>Contoh: 3i + 4j</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">📊</div>
-                    <div class="card-title">Bentuk Kolom</div>
-                    <div class="card-description">
-                        Vektor boleh ditulis dalam bentuk kolom:<br>
-                        [3]<br>
-                        [4]<br>
-                        Bererti 3 unit Timur, 4 unit Utara
-                    </div>
-                    <div class="card-meta">
-                        <span>Juga dipanggil: Column vector</span>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">📏</div>
-                    <div class="card-title">Magnitud Vektor</div>
-                    <div class="card-description">
-                        <strong>Formula:</strong> |v| = √(x² + y²)<br>
-                        <strong>Contoh:</strong> Jika v = 3i + 4j,<br>
-                        |v| = √(9 + 16) = √25 = 5
-                    </div>
-                    <div class="card-meta">
-                        <span>Panjang vektor</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="learning-path">
-                <h3>📍 Koordinat ↔️ Bentuk Komponen:</h3>
-                <ol>
-                    <li><strong>Titik (2, 3):</strong> Vektor = 2i + 3j</li>
-                    <li><strong>Titik (5, -1):</strong> Vektor = 5i - 1j</li>
-                    <li><strong>Titik (-3, 4):</strong> Vektor = -3i + 4j</li>
-                    <li><strong>Ingat:</strong> Negatif bermakna arah sebaliknya</li>
-                </ol>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-box">
-                    <div class="feature-box-icon">🔵</div>
-                    <div class="feature-box-title">Komponen i</div>
-                    <div class="feature-box-text">Selalu BIRU (Timur/Barat)</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">🔴</div>
-                    <div class="feature-box-title">Komponen j</div>
-                    <div class="feature-box-text">Selalu MERAH (Utara/Selatan)</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">📐</div>
-                    <div class="feature-box-title">Unit Vektor</div>
-                    <div class="feature-box-text">i = (1, 0), j = (0, 1)</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">➡️</div>
-                    <div class="feature-box-title">Arah</div>
-                    <div class="feature-box-text">θ = arctan(y/x)</div>
-                </div>
-            </div>
-
-            <div class="exercise-container">
-                <div class="exercise-header">
-                    <h3>📐 Contoh Interaktif: Ubah Koordinat ke Bentuk Vektor</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Lihat bagaimana titik koordinat berubah menjadi bentuk vektor. Ubah nilai untuk lihat visualisasi berubah secara langsung.</p>
-                </div>
-
-                <div class="exercise-question">
-                    Diberi titik P(x, y) pada satah Cartes. Tulis vektor <strong>OP</strong> dalam bentuk xi + yj, kemudian kira magnitudnya.
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
-                    <div>
-                        <div class="input-group">
-                            <label class="input-label">Komponen x (i)</label>
-                            <input type="number" id="coordX" class="input-field" value="3" min="-10" max="10">
-                        </div>
-                        <div class="input-group">
-                            <label class="input-label">Komponen y (j)</label>
-                            <input type="number" id="coordY" class="input-field" value="4" min="-10" max="10">
-                        </div>
-                        <button class="btn btn-primary" onclick="updateVectorVisualization()">Kemas Kini Gambar</button>
-                    </div>
-                    <div class="canvas-container">
-                        <canvas id="vectorCanvas" width="300" height="300"></canvas>
-                        <div style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">
-                            <strong>Vektor:</strong> <span id="vectorForm">3i + 4j</span><br>
-                            <strong>Magnitud:</strong> <span id="vectorMagnitude">5 unit</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button class="cta-button" onclick="switchTab('concept3')">Seterusnya: Penambahan Vektor</button>
-        </div>
-
-        <!-- ===== TAB 4: ADDITION ===== -->
-        <div class="tab-content" id="concept3">
-            <div class="content-header">
-                <h2>Penambahan & Pengurangan Vektor (5.3)</h2>
-                <p>Dua kaedah untuk menambah vektor: Hukum Segitiga dan Hukum Segiempat Selari</p>
-            </div>
-
-            <div class="card-grid">
-                <div class="card">
-                    <div class="card-icon">△</div>
-                    <div class="card-title">Hukum Segitiga</div>
-                    <div class="card-description">
-                        1. Lukis vektor A dari O<br>
-                        2. Dari hujung A, lukis vektor B<br>
-                        3. Vektor paduan: O ke hujung B<br>
-                        <strong>Hasil:</strong> A + B
-                    </div>
-                    <div class="difficulty-badge difficulty-medium">Sederhana</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">▭</div>
-                    <div class="card-title">Hukum Segiempat Selari</div>
-                    <div class="card-description">
-                        1. Lukis A dan B dari O<br>
-                        2. Lengkapkan segiempat selari<br>
-                        3. Pepenjuru = vektor paduan<br>
-                        <strong>Hasil:</strong> Sama dengan hukum segitiga
-                    </div>
-                    <div class="difficulty-badge difficulty-medium">Sederhana</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">➕</div>
-                    <div class="card-title">Penambahan Algebra</div>
-                    <div class="card-description">
-                        <strong>Formula:</strong><br>
-                        (a+c)i + (b+d)j<br><br>
-                        <strong>Contoh:</strong><br>
-                        (3i+4j) + (2i-1j) = 5i+3j
-                    </div>
-                    <div class="difficulty-badge difficulty-easy">Mudah</div>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">➖</div>
-                    <div class="card-title">Pengurangan</div>
-                    <div class="card-description">
-                        <strong>Formula:</strong><br>
-                        (a-c)i + (b-d)j<br><br>
-                        <strong>Ingat:</strong> A - B = A + (-B)
-                    </div>
-                    <div class="difficulty-badge difficulty-medium">Sederhana</div>
-                </div>
-            </div>
-
-            <div class="learning-path">
-                <h3>📝 Langkah-langkah Menambah Vektor:</h3>
-                <ol>
-                    <li><strong>Langkah 1:</strong> Tulis vektor dalam bentuk xi + yj</li>
-                    <li><strong>Langkah 2:</strong> Tambah komponen i dengan komponen i</li>
-                    <li><strong>Langkah 3:</strong> Tambah komponen j dengan komponen j</li>
-                    <li><strong>Langkah 4:</strong> Tulis jawapan sebagai vektor baru</li>
-                    <li><strong>Langkah 5:</strong> Lukis gambar untuk sahkan jawapan</li>
-                </ol>
-            </div>
-
-            <div class="card" style="margin-top: 30px;">
-                <div class="card-icon">🔑</div>
-                <div class="card-title">Sifat-sifat Penambahan Vektor</div>
-                <div class="card-description">
-                    <strong>Komutatif:</strong> A + B = B + A<br>
-                    <strong>Asosiatif:</strong> (A + B) + C = A + (B + C)<br>
-                    <strong>Identiti:</strong> A + 0 = A<br>
-                    <strong>Songsang:</strong> A + (-A) = 0
-                </div>
-                <div class="difficulty-badge difficulty-hard">Mencabar</div>
-            </div>
-
-            <button class="cta-button" onclick="switchTab('practice')">Seterusnya: Latihan Interaktif</button>
-        </div>
-
-        <!-- ===== TAB 5: PRACTICE ===== -->
-        <div class="tab-content" id="practice">
-            <div class="content-header">
-                <h2>Latihan Interaktif 🎮</h2>
-                <p>Selesaikan soalan dengan langkah demi langkah, dapatkan maklum balas serta-merta dan lihat penyelesaian lengkap</p>
-            </div>
-
-            <div class="score-board">
-                <div class="score-item">
-                    <div class="score-number" id="totalAnswered">0</div>
-                    <div class="score-label">Soalan Dijawab</div>
-                </div>
-                <div class="score-item">
-                    <div class="score-number" id="correctAnswers">0</div>
-                    <div class="score-label">Betul</div>
-                </div>
-                <div class="score-item">
-                    <div class="score-number" id="percentageScore">0%</div>
-                    <div class="score-label">Ketepatan</div>
-                </div>
-                <div class="score-item">
-                    <div class="score-number" id="totalXP">0</div>
-                    <div class="score-label">XP Diperoleh</div>
-                </div>
-            </div>
-
-            <!-- Exercise 1: Component Form -->
-            <div class="exercise-container">
-                <div class="exercise-header">
-                    <h3>📝 Soalan 1: Bentuk Komponen Vektor</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px; difficulty-easy">Mudah - Asas</p>
-                </div>
-
-                <div class="exercise-question" id="q1Problem">
-                    Diberi titik P(3, 4). Ungkapkan vektor OP dalam bentuk xi + yj, kemudian kira magnitudnya.
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Jawapan Vektor (cth: 3i+4j atau 3i - 4j)</label>
-                    <input type="text" id="q1VectorInput" class="input-field" placeholder="Masukkan bentuk vektor...">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Magnitud (jawapan berangka)</label>
-                    <input type="number" id="q1MagnitudeInput" class="input-field" placeholder="Masukkan magnitud...">
-                </div>
-
-                <div class="button-group">
-                    <button class="btn btn-primary" onclick="checkQuestion1()">Semak Jawapan</button>
-                    <button class="btn btn-secondary" onclick="showSolution1()">Tunjuk Penyelesaian</button>
-                    <button class="btn btn-secondary" onclick="generateNewQ1()">Soalan Baharu</button>
-                </div>
-
-                <div class="feedback-message" id="q1Feedback"></div>
-
-                <div class="solution-block" id="q1Solution">
-                    <div class="solution-title">✓ Penyelesaian Langkah Demi Langkah</div>
-                    <div class="solution-step">
-                        <strong>Langkah 1:</strong> Diberi titik P pada koordinat (3, 4)
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 2:</strong> Vektor OP = xi + yj di mana x=3 dan y=4
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 3:</strong> Oleh itu, OP = 3i + 4j
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 4:</strong> Magnitud = √(x² + y²) = √(3² + 4²) = √(9 + 16) = √25 = <strong>5</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Jawapan Akhir:</strong> Vektor = 3i + 4j, Magnitud = 5 unit
-                    </div>
-                </div>
-            </div>
-
-            <!-- Exercise 2: Vector Addition -->
-            <div class="exercise-container">
-                <div class="exercise-header">
-                    <h3>➕ Soalan 2: Penambahan Vektor</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Sederhana - Pertengahan</p>
-                </div>
-
-                <div class="exercise-question" id="q2Problem">
-                    Diberi A = 2i + 3j dan B = 4i - 1j. Kira A + B dan tentukan magnitudnya.
-                </div>
-
-                <div style="background: rgba(196, 165, 116, 0.05); padding: 15px; border-left: 3px solid var(--primary-gold); margin-bottom: 15px;">
-                    <strong>Tunjuk Kerja:</strong> Sila lengkapkan setiap langkah di bawah sebelum menjawab soalan akhir.
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 1: Tambah komponen i (2 + 4 = ?)</label>
-                    <input type="number" id="q2Step1" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 2: Tambah komponen j (3 + (-1) = ?)</label>
-                    <input type="number" id="q2Step2" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 3: Hasil (dalam bentuk xi+yj)</label>
-                    <input type="text" id="q2Answer" class="input-field" placeholder="Cth: 6i+2j">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 4: Magnitud Hasil</label>
-                    <input type="number" step="0.01" id="q2Magnitude" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="button-group">
-                    <button class="btn btn-primary" onclick="checkQuestion2()">Semak Jawapan</button>
-                    <button class="btn btn-secondary" onclick="showSolution2()">Tunjuk Penyelesaian</button>
-                    <button class="btn btn-secondary" onclick="generateNewQ2()">Soalan Baharu</button>
-                </div>
-
-                <div class="feedback-message" id="q2Feedback"></div>
-
-                <div class="solution-block" id="q2Solution">
-                    <div class="solution-title">✓ Penyelesaian Langkah Demi Langkah</div>
-                    <div class="solution-step">
-                        <strong>Diberi:</strong> A = 2i + 3j, B = 4i - 1j
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 1:</strong> Tambah komponen i: 2 + 4 = <strong>6</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 2:</strong> Tambah komponen j: 3 + (-1) = 3 - 1 = <strong>2</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 3:</strong> Oleh itu, A + B = <strong>6i + 2j</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 4:</strong> Magnitud = √(6² + 2²) = √(36 + 4) = √40 = <strong>6.32 unit</strong>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Exercise 3: Scalar Multiplication -->
-            <div class="exercise-container">
-                <div class="exercise-header">
-                    <h3>🔢 Soalan 3: Pendaraban Skalar</h3>
-                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Sederhana - Pertengahan</p>
-                </div>
-
-                <div class="exercise-question" id="q3Problem">
-                    Diberi v = 2i - 3j. Kira 3v dan tentukan magnitudnya.
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 1: Darabkan komponen i (3 × 2 = ?)</label>
-                    <input type="number" id="q3Step1" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 2: Darabkan komponen j (3 × (-3) = ?)</label>
-                    <input type="number" id="q3Step2" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 3: Hasil Pendaraban</label>
-                    <input type="text" id="q3Answer" class="input-field" placeholder="Cth: 6i-9j">
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label">Langkah 4: Magnitud</label>
-                    <input type="number" step="0.01" id="q3Magnitude" class="input-field" placeholder="Jawapan:">
-                </div>
-
-                <div class="button-group">
-                    <button class="btn btn-primary" onclick="checkQuestion3()">Semak Jawapan</button>
-                    <button class="btn btn-secondary" onclick="showSolution3()">Tunjuk Penyelesaian</button>
-                    <button class="btn btn-secondary" onclick="generateNewQ3()">Soalan Baharu</button>
-                </div>
-
-                <div class="feedback-message" id="q3Feedback"></div>
-
-                <div class="solution-block" id="q3Solution">
-                    <div class="solution-title">✓ Penyelesaian Langkah Demi Langkah</div>
-                    <div class="solution-step">
-                        <strong>Diberi:</strong> v = 2i - 3j, Cari: 3v
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 1:</strong> Darabkan komponen i: 3 × 2 = <strong>6</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 2:</strong> Darabkan komponen j: 3 × (-3) = <strong>-9</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 3:</strong> Oleh itu, 3v = <strong>6i - 9j</strong>
-                    </div>
-                    <div class="solution-step">
-                        <strong>Langkah 4:</strong> Magnitud = √(6² + (-9)²) = √(36 + 81) = √117 = <strong>10.82 unit</strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="features-grid" style="margin-top: 40px;">
-                <div class="feature-box">
-                    <div class="feature-box-icon">⚡</div>
-                    <div class="feature-box-title">Maklum Balas Serta-merta</div>
-                    <div class="feature-box-text">Tahu benar atau salah dengan segera</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">💡</div>
-                    <div class="feature-box-title">Langkah Demi Langkah</div>
-                    <div class="feature-box-text">Selesaikan satu langkah pada satu masa</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">📊</div>
-                    <div class="feature-box-title">Penyelesaian Lengkap</div>
-                    <div class="feature-box-text">Lihat setiap langkah dalam jalan kerja</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">🎮</div>
-                    <div class="feature-box-title">Gamifikasi Skor</div>
-                    <div class="feature-box-text">Pantau kemajuan dan XP anda</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===== TAB 6: RESOURCES ===== -->
-        <div class="tab-content" id="resources">
-            <div class="content-header">
-                <h2>Sumber dan Petua 💡</h2>
-                <p>Rujukan cepat, kesilapan biasa, dan formula penting</p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">⚠️</div>
-                <div class="card-title">Kesilapan Biasa</div>
-                <div class="card-description">
-                    <strong>❌ Salah:</strong> "3i + 4j = 7" (mencampurkan komponen)<br>
-                    <strong>✓ Betul:</strong> Komponen i dan j harus ditambah secara berasingan<br><br>
-                    
-                    <strong>❌ Salah:</strong> "Untuk tambah vektor, cukup tambah magnitud"<br>
-                    <strong>✓ Betul:</strong> Mesti guna hukum segitiga atau segiempat selari<br><br>
-                    
-                    <strong>❌ Salah:</strong> "-3i bermakna tiada komponen i"<br>
-                    <strong>✓ Betul:</strong> Negatif bermakna arah sebaliknya (3 unit ke Barat)
-                </div>
-            </div>
-
-            <div class="card" style="margin-top: 25px;">
-                <div class="card-icon">📐</div>
-                <div class="card-title">Formula Penting</div>
-                <div class="card-description">
-                    <strong>Bentuk Komponen:</strong> v = xi + yj<br>
-                    <strong>Magnitud:</strong> |v| = √(x² + y²)<br>
-                    <strong>Unit Vektor:</strong> u = v / |v|<br>
-                    <strong>Penambahan:</strong> (a+c)i + (b+d)j<br>
-                    <strong>Pengurangan:</strong> (a-c)i + (b-d)j<br>
-                    <strong>Pendaraban Skalar:</strong> kv = (kx)i + (ky)j<br>
-                    <strong>Vektor Selari:</strong> A || B jika A = kB<br>
-                    <strong>Vektor Sama:</strong> A = B jika i dan j komponen sama
-                </div>
-            </div>
-
-            <div class="card" style="margin-top: 25px;">
-                <div class="card-icon">📚</div>
-                <div class="card-title">Rujukan Cepat</div>
-                <div class="card-description">
-                    <strong>Warna Kod:</strong><br>
-                    🔵 Biru = Komponen i (arah x)<br>
-                    🔴 Merah = Komponen j (arah y)<br>
-                    🟢 Hijau = Vektor paduan<br><br>
-                    
-                    <strong>Nota Ringkas:</strong><br>
-                    • Skalar: Magnitud sahaja (25°C, 50 km/j)<br>
-                    • Vektor: Magnitud + Arah (50 km/j Utara)<br>
-                    • Komponen: Bahagi kepada x dan y<br>
-                    • Penambahan: Tambah i dengan i, j dengan j
-                </div>
-            </div>
-
-            <div class="card" style="margin-top: 25px;">
-                <div class="card-icon">🔗</div>
-                <div class="card-title">Pautan Berguna</div>
-                <div class="card-description">
-                    📖 <strong>Syllabus DUM10092:</strong> Lihat rancangan pembelajaran lengkap<br>
-                    📊 <strong>Kalkulator Vektor:</strong> Sahkan jawapan anda<br>
-                    🎥 <strong>Video Pembelajaran:</strong> Penjelasan visual langkah demi langkah<br>
-                    👨‍🏫 <strong>Forum Bantuan:</strong> Tanya soalan kepada guru dan rakan sekelas<br>
-                    📝 <strong>Nota Ujian:</strong> Mula sedia untuk peperiksaan
-                </div>
-            </div>
-
-            <div class="features-grid" style="margin-top: 40px;">
-                <div class="feature-box">
-                    <div class="feature-box-icon">⏱️</div>
-                    <div class="feature-box-title">Jangka Masa</div>
-                    <div class="feature-box-text">6-8 jam belajar penuh</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">📈</div>
-                    <div class="feature-box-title">Kesukaran</div>
-                    <div class="feature-box-text">Mudah → Mencabar</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">🎯</div>
-                    <div class="feature-box-title">Matlamat</div>
-                    <div class="feature-box-text">Kuasai semua topik</div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-box-icon">✅</div>
-                    <div class="feature-box-title">Penilaian</div>
-                    <div class="feature-box-text">Sijil apabila selesai</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== FOOTER ===== -->
-    <div style="text-align: center; margin-top: 80px; padding: 50px 40px; background: var(--primary-brown); color: var(--accent-cream); font-size: 13px; border-top: 1px solid rgba(196, 165, 116, 0.2);">
-        <p style="letter-spacing: 0.5px; margin-bottom: 8px;">PLATFORM PEMBELAJARAN INTERAKTIF VECTOR</p>
-        <p style="font-size: 12px; color: var(--primary-gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px;">INSTITUT KEMAHIRAN MARA LUMUT • PERAK</p>
-        <p style="margin-top: 15px; font-size: 12px; opacity: 0.85; line-height: 1.6;">Dirancang untuk pelajar DUM10092 dengan fokus kepada pembelajaran interaktif yang berkesan dan menyeronokkan. © 2026</p>
-    </div>
-
-    <script>
-        // ===== GLOBAL VARIABLES =====
-        let scoreData = {
-            total: 0,
-            correct: 0,
-            xp: 0
-        };
-
-        let currentProblems = {
-            q1: { x: 3, y: 4 },
-            q2: { a1: 2, a2: 3, b1: 4, b2: -1 },
-            q3: { k: 3, x: 2, y: -3 }
-        };
-
-        // ===== TAB SWITCHING =====
-        function switchTab(tabName) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => content.classList.remove('active'));
-
-            const buttons = document.querySelectorAll('.tab-button');
-            buttons.forEach(button => button.classList.remove('active'));
-
-            const selectedContent = document.getElementById(tabName);
-            if (selectedContent) selectedContent.classList.add('active');
-
-            buttons.forEach(button => {
-                if (button.getAttribute('data-tab') === tabName) {
-                    button.classList.add('active');
-                }
-            });
-
-            if (tabName === 'concept2') {
-                setTimeout(() => updateVectorVisualization(), 100);
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ===== INTERACTIVE VECTOR VISUALIZATION =====
-        function updateVectorVisualization() {
-            const x = parseFloat(document.getElementById('coordX').value) || 0;
-            const y = parseFloat(document.getElementById('coordY').value) || 0;
-
-            const canvas = document.getElementById('vectorCanvas');
-            if (!canvas) return;
-
-            const ctx = canvas.getContext('2d');
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const scale = 30;
-
-            // Clear canvas
-            ctx.fillStyle = '#f5f1ed';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Draw grid
-            ctx.strokeStyle = '#e8dcc8';
-            ctx.lineWidth = 1;
-            for (let i = -10; i <= 10; i++) {
-                ctx.beginPath();
-                ctx.moveTo(centerX + i * scale, 0);
-                ctx.lineTo(centerX + i * scale, canvas.height);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(0, centerY - i * scale);
-                ctx.lineTo(canvas.width, centerY - i * scale);
-                ctx.stroke();
-            }
-
-            // Draw axes
-            ctx.strokeStyle = '#5a4a42';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(0, centerY);
-            ctx.lineTo(canvas.width, centerY);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(centerX, 0);
-            ctx.lineTo(centerX, canvas.height);
-            ctx.stroke();
-
-            // Draw axis labels
-            ctx.fillStyle = '#5a4a42';
-            ctx.font = '12px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText('x', canvas.width - 15, centerY - 10);
-            ctx.textAlign = 'right';
-            ctx.fillText('y', centerX - 10, 15);
-
-            // Draw vector
-            const vectorX = centerX + x * scale;
-            const vectorY = centerY - y * scale;
-
-            // Vector components (colored lines)
-            ctx.strokeStyle = '#4a90e2';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(centerX, centerY);
-            ctx.lineTo(vectorX, centerY);
-            ctx.stroke();
-
-            ctx.strokeStyle = '#e74c3c';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(vectorX, centerY);
-            ctx.lineTo(vectorX, vectorY);
-            ctx.stroke();
-
-            // Main vector (green)
-            ctx.strokeStyle = '#27ae60';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(centerX, centerY);
-            ctx.lineTo(vectorX, vectorY);
-            ctx.stroke();
-
-            // Arrow head
-            const angle = Math.atan2(vectorY - centerY, vectorX - centerX);
-            const headlen = 15;
-            ctx.fillStyle = '#27ae60';
-            ctx.beginPath();
-            ctx.moveTo(vectorX, vectorY);
-            ctx.lineTo(vectorX - headlen * Math.cos(angle - Math.PI / 6), vectorY - headlen * Math.sin(angle - Math.PI / 6));
-            ctx.lineTo(vectorX - headlen * Math.cos(angle + Math.PI / 6), vectorY - headlen * Math.sin(angle + Math.PI / 6));
-            ctx.fill();
-
-            // Point label
-            ctx.fillStyle = '#5a4a42';
-            ctx.font = 'bold 14px Arial';
-            ctx.textAlign = 'center';
-            ctx.fillText(`(${x}, ${y})`, vectorX + 20, vectorY - 15);
-
-            // Update text
-            document.getElementById('vectorForm').textContent = `${x}i + ${y}j`;
-            const magnitude = Math.sqrt(x * x + y * y).toFixed(2);
-            document.getElementById('vectorMagnitude').textContent = `${magnitude} unit`;
-        }
-
-        // ===== SCORE TRACKING =====
-        function updateScore() {
-            const percent = scoreData.total > 0 ? Math.round((scoreData.correct / scoreData.total) * 100) : 0;
-            document.getElementById('totalAnswered').textContent = scoreData.total;
-            document.getElementById('correctAnswers').textContent = scoreData.correct;
-            document.getElementById('percentageScore').textContent = percent + '%';
-            document.getElementById('totalXP').textContent = scoreData.xp;
-        }
-
-        function addScore(correct, xpGain = 10) {
-            scoreData.total++;
-            if (correct) {
-                scoreData.correct++;
-                scoreData.xp += xpGain;
-            }
-            updateScore();
-        }
-
-        // ===== QUESTION 1: COMPONENT FORM =====
-        function generateNewQ1() {
-            currentProblems.q1.x = Math.floor(Math.random() * 15) - 7;
-            currentProblems.q1.y = Math.floor(Math.random() * 15) - 7;
-
-            const x = currentProblems.q1.x;
-            const y = currentProblems.q1.y;
-            const ySign = y >= 0 ? '+' : '';
-
-            document.getElementById('q1Problem').innerHTML = `Diberi titik P(${x}, ${y}). Ungkapkan vektor OP dalam bentuk xi + yj, kemudian kira magnitudnya.`;
-            document.getElementById('q1VectorInput').value = '';
-            document.getElementById('q1MagnitudeInput').value = '';
-            document.getElementById('q1Feedback').classList.remove('show');
-            document.getElementById('q1Solution').classList.remove('show');
-
-            // Clear input styles
-            document.getElementById('q1VectorInput').classList.remove('correct', 'incorrect');
-            document.getElementById('q1MagnitudeInput').classList.remove('correct', 'incorrect');
-        }
-
-        function checkQuestion1() {
-            const x = currentProblems.q1.x;
-            const y = currentProblems.q1.y;
-            const magnitude = Math.sqrt(x * x + y * y).toFixed(2);
-
-            const vectorInput = document.getElementById('q1VectorInput').value.replace(/\s+/g, '').toLowerCase();
-            const magnitudeInput = parseFloat(document.getElementById('q1MagnitudeInput').value);
-
-            const expectedVector = `${x}i${y >= 0 ? '+' : ''}${y}j`.replace('+-', '-');
-            const vectorCorrect = vectorInput === expectedVector;
-            const magnitudeCorrect = Math.abs(magnitudeInput - parseFloat(magnitude)) < 0.1;
-
-            const feedback = document.getElementById('q1Feedback');
-            if (vectorCorrect && magnitudeCorrect) {
-                feedback.innerHTML = '✓ Betul! Kedua-dua jawapan tepat. Cemerlang!';
-                feedback.className = 'feedback-message show feedback-correct';
-                document.getElementById('q1VectorInput').classList.add('correct');
-                document.getElementById('q1MagnitudeInput').classList.add('correct');
-                addScore(true, 15);
-            } else {
-                feedback.innerHTML = '✗ Belum tepat. Sila periksa kerja anda. Tekan "Tunjuk Penyelesaian" untuk bantuan.';
-                feedback.className = 'feedback-message show feedback-incorrect';
-                if (!vectorCorrect) document.getElementById('q1VectorInput').classList.add('incorrect');
-                if (!magnitudeCorrect) document.getElementById('q1MagnitudeInput').classList.add('incorrect');
-                addScore(false, 0);
-            }
-        }
-
-        function showSolution1() {
-            document.getElementById('q1Solution').classList.add('show');
-        }
-
-        // ===== QUESTION 2: VECTOR ADDITION =====
-        function generateNewQ2() {
-            currentProblems.q2.a1 = Math.floor(Math.random() * 10) - 5;
-            currentProblems.q2.a2 = Math.floor(Math.random() * 10) - 5;
-            currentProblems.q2.b1 = Math.floor(Math.random() * 10) - 5;
-            currentProblems.q2.b2 = Math.floor(Math.random() * 10) - 5;
-
-            const a1 = currentProblems.q2.a1;
-            const a2 = currentProblems.q2.a2;
-            const b1 = currentProblems.q2.b1;
-            const b2 = currentProblems.q2.b2;
-
-            const a2Str = a2 >= 0 ? `+${a2}` : `${a2}`;
-            const b2Str = b2 >= 0 ? `+${b2}` : `${b2}`;
-
-            document.getElementById('q2Problem').innerHTML = `Diberi A = ${a1}i ${a2Str}j dan B = ${b1}i ${b2Str}j. Kira A + B dan tentukan magnitudnya.`;
-            document.getElementById('q2Step1').value = '';
-            document.getElementById('q2Step2').value = '';
-            document.getElementById('q2Answer').value = '';
-            document.getElementById('q2Magnitude').value = '';
-            document.getElementById('q2Feedback').classList.remove('show');
-            document.getElementById('q2Solution').classList.remove('show');
-
-            // Clear input styles
-            ['q2Step1', 'q2Step2', 'q2Answer', 'q2Magnitude'].forEach(id => {
-                document.getElementById(id).classList.remove('correct', 'incorrect');
-            });
-        }
-
-        function checkQuestion2() {
-            const a1 = currentProblems.q2.a1;
-            const a2 = currentProblems.q2.a2;
-            const b1 = currentProblems.q2.b1;
-            const b2 = currentProblems.q2.b2;
-
-            const step1 = parseInt(document.getElementById('q2Step1').value);
-            const step2 = parseInt(document.getElementById('q2Step2').value);
-            const answer = document.getElementById('q2Answer').value.replace(/\s+/g, '').toLowerCase();
-            const magnitude = parseFloat(document.getElementById('q2Magnitude').value);
-
-            const correctStep1 = a1 + b1;
-            const correctStep2 = a2 + b2;
-            const correctAnswer = `${correctStep1}i${correctStep2 >= 0 ? '+' : ''}${correctStep2}j`.replace('+-', '-');
-            const correctMagnitude = Math.sqrt(correctStep1 * correctStep1 + correctStep2 * correctStep2).toFixed(2);
-
-            const s1OK = step1 === correctStep1;
-            const s2OK = step2 === correctStep2;
-            const answerOK = answer === correctAnswer;
-            const magOK = Math.abs(magnitude - parseFloat(correctMagnitude)) < 0.2;
-
-            const allCorrect = s1OK && s2OK && answerOK && magOK;
-
-            document.getElementById('q2Step1').classList.toggle('correct', s1OK);
-            document.getElementById('q2Step1').classList.toggle('incorrect', !s1OK);
-            document.getElementById('q2Step2').classList.toggle('correct', s2OK);
-            document.getElementById('q2Step2').classList.toggle('incorrect', !s2OK);
-            document.getElementById('q2Answer').classList.toggle('correct', answerOK);
-            document.getElementById('q2Answer').classList.toggle('incorrect', !answerOK);
-            document.getElementById('q2Magnitude').classList.toggle('correct', magOK);
-            document.getElementById('q2Magnitude').classList.toggle('incorrect', !magOK);
-
-            const feedback = document.getElementById('q2Feedback');
-            if (allCorrect) {
-                feedback.innerHTML = '✓ Sempurna! Semua langkah betul. Anda memahami penambahan vektor dengan baik!';
-                feedback.className = 'feedback-message show feedback-correct';
-                addScore(true, 20);
-            } else {
-                const mistakes = [];
-                if (!s1OK) mistakes.push('Langkah 1 (penambahan i)');
-                if (!s2OK) mistakes.push('Langkah 2 (penambahan j)');
-                if (!answerOK) mistakes.push('Bentuk vektor akhir');
-                if (!magOK) mistakes.push('Magnitud');
-                feedback.innerHTML = `✗ Sila semak: ${mistakes.join(', ')}. Tekan "Tunjuk Penyelesaian" untuk bantuan.`;
-                feedback.className = 'feedback-message show feedback-incorrect';
-                addScore(false, 0);
-            }
-        }
-
-        function showSolution2() {
-            const a1 = currentProblems.q2.a1;
-            const a2 = currentProblems.q2.a2;
-            const b1 = currentProblems.q2.b1;
-            const b2 = currentProblems.q2.b2;
-            const step1 = a1 + b1;
-            const step2 = a2 + b2;
-            const mag = Math.sqrt(step1 * step1 + step2 * step2).toFixed(2);
-            const a2Str = a2 >= 0 ? `+${a2}` : `${a2}`;
-            const b2Str = b2 >= 0 ? `+${b2}` : `${b2}`;
-
-            document.getElementById('q2Solution').innerHTML = `
-                <div class="solution-title">✓ Penyelesaian Langkah Demi Langkah</div>
-                <div class="solution-step"><strong>Diberi:</strong> A = ${a1}i ${a2Str}j, B = ${b1}i ${b2Str}j</div>
-                <div class="solution-step"><strong>Langkah 1:</strong> Tambah komponen i: ${a1} + ${b1} = <strong>${step1}</strong></div>
-                <div class="solution-step"><strong>Langkah 2:</strong> Tambah komponen j: ${a2} + ${b2} = <strong>${step2}</strong></div>
-                <div class="solution-step"><strong>Langkah 3:</strong> Oleh itu, A + B = <strong>${step1}i${step2 >= 0 ? '+' : ''}${step2}j</strong></div>
-                <div class="solution-step"><strong>Langkah 4:</strong> Magnitud = √(${step1}² + ${step2}²) = √(${step1 * step1} + ${step2 * step2}) = √${step1 * step1 + step2 * step2} = <strong>${mag} unit</strong></div>
-            `;
-            document.getElementById('q2Solution').classList.add('show');
-        }
-
-        // ===== QUESTION 3: SCALAR MULTIPLICATION =====
-        function generateNewQ3() {
-            currentProblems.q3.k = Math.floor(Math.random() * 5) + 1;
-            currentProblems.q3.x = Math.floor(Math.random() * 10) - 5;
-            currentProblems.q3.y = Math.floor(Math.random() * 10) - 5;
-
-            const k = currentProblems.q3.k;
-            const x = currentProblems.q3.x;
-            const y = currentProblems.q3.y;
-            const yStr = y >= 0 ? `+${y}` : `${y}`;
-
-            document.getElementById('q3Problem').innerHTML = `Diberi v = ${x}i ${yStr}j. Kira ${k}v dan tentukan magnitudnya.`;
-            document.getElementById('q3Step1').value = '';
-            document.getElementById('q3Step2').value = '';
-            document.getElementById('q3Answer').value = '';
-            document.getElementById('q3Magnitude').value = '';
-            document.getElementById('q3Feedback').classList.remove('show');
-            document.getElementById('q3Solution').classList.remove('show');
-
-            ['q3Step1', 'q3Step2', 'q3Answer', 'q3Magnitude'].forEach(id => {
-                document.getElementById(id).classList.remove('correct', 'incorrect');
-            });
-        }
-
-        function checkQuestion3() {
-            const k = currentProblems.q3.k;
-            const x = currentProblems.q3.x;
-            const y = currentProblems.q3.y;
-
-            const step1 = parseInt(document.getElementById('q3Step1').value);
-            const step2 = parseInt(document.getElementById('q3Step2').value);
-            const answer = document.getElementById('q3Answer').value.replace(/\s+/g, '').toLowerCase();
-            const magnitude = parseFloat(document.getElementById('q3Magnitude').value);
-
-            const correctStep1 = k * x;
-            const correctStep2 = k * y;
-            const correctAnswer = `${correctStep1}i${correctStep2 >= 0 ? '+' : ''}${correctStep2}j`.replace('+-', '-');
-            const correctMagnitude = Math.sqrt(correctStep1 * correctStep1 + correctStep2 * correctStep2).toFixed(2);
-
-            const s1OK = step1 === correctStep1;
-            const s2OK = step2 === correctStep2;
-            const answerOK = answer === correctAnswer;
-            const magOK = Math.abs(magnitude - parseFloat(correctMagnitude)) < 0.2;
-
-            const allCorrect = s1OK && s2OK && answerOK && magOK;
-
-            document.getElementById('q3Step1').classList.toggle('correct', s1OK);
-            document.getElementById('q3Step1').classList.toggle('incorrect', !s1OK);
-            document.getElementById('q3Step2').classList.toggle('correct', s2OK);
-            document.getElementById('q3Step2').classList.toggle('incorrect', !s2OK);
-            document.getElementById('q3Answer').classList.toggle('correct', answerOK);
-            document.getElementById('q3Answer').classList.toggle('incorrect', !answerOK);
-            document.getElementById('q3Magnitude').classList.toggle('correct', magOK);
-            document.getElementById('q3Magnitude').classList.toggle('incorrect', !magOK);
-
-            const feedback = document.getElementById('q3Feedback');
-            if (allCorrect) {
-                feedback.innerHTML = '✓ Luar biasa! Anda telah menguasai pendaraban skalar dengan sempurna!';
-                feedback.className = 'feedback-message show feedback-correct';
-                addScore(true, 20);
-            } else {
-                const mistakes = [];
-                if (!s1OK) mistakes.push('Langkah 1 (pendaraban i)');
-                if (!s2OK) mistakes.push('Langkah 2 (pendaraban j)');
-                if (!answerOK) mistakes.push('Bentuk vektor akhir');
-                if (!magOK) mistakes.push('Magnitud');
-                feedback.innerHTML = `✗ Sila semak: ${mistakes.join(', ')}. Tekan "Tunjuk Penyelesaian" untuk bantuan.`;
-                feedback.className = 'feedback-message show feedback-incorrect';
-                addScore(false, 0);
-            }
-        }
-
-        function showSolution3() {
-            const k = currentProblems.q3.k;
-            const x = currentProblems.q3.x;
-            const y = currentProblems.q3.y;
-            const step1 = k * x;
-            const step2 = k * y;
-            const mag = Math.sqrt(step1 * step1 + step2 * step2).toFixed(2);
-            const yStr = y >= 0 ? `+${y}` : `${y}`;
-
-            document.getElementById('q3Solution').innerHTML = `
-                <div class="solution-title">✓ Penyelesaian Langkah Demi Langkah</div>
-                <div class="solution-step"><strong>Diberi:</strong> v = ${x}i ${yStr}j, Cari: ${k}v</div>
-                <div class="solution-step"><strong>Langkah 1:</strong> Darabkan komponen i: ${k} × ${x} = <strong>${step1}</strong></div>
-                <div class="solution-step"><strong>Langkah 2:</strong> Darabkan komponen j: ${k} × ${y} = <strong>${step2}</strong></div>
-                <div class="solution-step"><strong>Langkah 3:</strong> Oleh itu, ${k}v = <strong>${step1}i${step2 >= 0 ? '+' : ''}${step2}j</strong></div>
-                <div class="solution-step"><strong>Langkah 4:</strong> Magnitud = √(${step1}² + ${step2}²) = √(${step1 * step1} + ${step2 * step2}) = √${step1 * step1 + step2 * step2} = <strong>${mag} unit</strong></div>
-            `;
-            document.getElementById('q3Solution').classList.add('show');
-        }
-
-        // ===== INITIALIZATION =====
-        document.addEventListener('DOMContentLoaded', function() {
-            const tabButtons = document.querySelectorAll('.tab-button');
-            tabButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const tabName = this.getAttribute('data-tab');
-                    switchTab(tabName);
-                });
-            });
-
-            updateScore();
-            generateNewQ1();
-            generateNewQ2();
-            generateNewQ3();
-        });
-    </script>
+        <span class="badge">IKM Lumut · Perak</span>
+    </header>
+
+    <nav class="nav"><div id="tabs"></div></nav>
+
+    <main id="app"></main>
+
+    <footer>
+        <p>PLATFORM PEMBELAJARAN INTERAKTIF VECTOR</p>
+        <p>Institut Kemahiran MARA Lumut · Perak</p>
+    </footer>
+
+    <script src="app/units/5-1-1.js"></script>
+    <script src="app/units/5-1-2.js"></script>
+    <script src="app/units/5-1-3.js"></script>
+    <script src="app/units/5-1-4.js"></script>
+    <script src="app/units/5-2.js"></script>
+    <script src="app/units/5-3-1.js"></script>
+    <script src="app/units/5-3-2.js"></script>
+    <script src="app/units/5-3-3.js"></script>
+    <script src="app/units/ulang-kaji.js"></script>
+    <script src="app/js/engine.js"></script>
 </body>
 </html>
